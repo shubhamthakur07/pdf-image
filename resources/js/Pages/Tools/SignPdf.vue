@@ -381,6 +381,7 @@ async function resetTool() {
                             v-for="item in currentPageOverlays"
                             :key="item.id"
                             @pointerdown="startInteraction($event, item, 'move')"
+                            @click.stop="selectedId = item.id"
                             class="absolute touch-none cursor-move transition-shadow"
                             :class="
                                 selectedId === item.id
