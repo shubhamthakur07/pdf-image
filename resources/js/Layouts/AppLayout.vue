@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed, onBeforeUnmount } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
 import { ShieldCheck, PenTool, Menu, X, ChevronDown } from 'lucide-vue-next';
 import AdSlot from '@/Components/AdSlot.vue';
@@ -7,6 +7,7 @@ import AdSlot from '@/Components/AdSlot.vue';
 const page = usePage();
 const mobileOpen = ref(false);
 const toolsDropdownOpen = ref(false);
+let closeTimer = null;
 
 const quickNav = [
     { label: 'Sign PDF', href: '/sign-pdf', highlight: true },
@@ -16,6 +17,30 @@ const quickNav = [
     { label: 'PDF to JPG', href: '/pdf-to-jpg' },
     { label: 'Image OCR', href: '/image-to-text' },
 ];
+
+const isOtherToolActive = computed(() => {
+    const quickHrefs = quickNav.map((i) => i.href);
+    return (page.props.allTools || []).some((t) => t.path === page.url && !quickHrefs.includes(t.path));
+});
+
+function openToolsDropdown() {
+    if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+    }
+    toolsDropdownOpen.value = true;
+}
+
+function scheduleCloseToolsDropdown() {
+    if (closeTimer) clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+        toolsDropdownOpen.value = false;
+    }, 150);
+}
+
+onBeforeUnmount(() => {
+    if (closeTimer) clearTimeout(closeTimer);
+});
 </script>
 
 <template>
@@ -50,30 +75,45 @@ const quickNav = [
                             {{ item.label }}
                         </Link>
 
-                        <div class="relative" @mouseleave="toolsDropdownOpen = false">
+                        <div
+                            class="relative"
+                            @mouseenter="openToolsDropdown"
+                            @mouseleave="scheduleCloseToolsDropdown"
+                        >
                             <button
                                 type="button"
                                 @click="toolsDropdownOpen = !toolsDropdownOpen"
-                                @mouseenter="toolsDropdownOpen = true"
-                                class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                                class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium transition"
+                                :class="
+                                    toolsDropdownOpen || isOtherToolActive
+                                        ? 'bg-indigo-50 text-indigo-700'
+                                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                                "
                             >
                                 All Tools
-                                <ChevronDown class="h-4 w-4" />
+                                <ChevronDown class="h-4 w-4 transition-transform" :class="{ 'rotate-180': toolsDropdownOpen }" />
                             </button>
 
                             <div
                                 v-if="toolsDropdownOpen"
-                                class="absolute left-0 top-full mt-1 grid w-[580px] grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl"
+                                class="absolute left-0 top-full z-50 w-[580px] pt-2"
                             >
-                                <Link
-                                    v-for="t in page.props.allTools"
-                                    :key="t.slug"
-                                    :href="t.path"
-                                    @click="toolsDropdownOpen = false"
-                                    class="rounded-lg px-2.5 py-2 text-xs font-medium text-slate-700 transition hover:bg-indigo-50 hover:text-indigo-700"
-                                >
-                                    {{ t.name }}
-                                </Link>
+                                <div class="grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl">
+                                    <Link
+                                        v-for="t in page.props.allTools"
+                                        :key="t.slug"
+                                        :href="t.path"
+                                        @click="toolsDropdownOpen = false"
+                                        class="rounded-lg px-2.5 py-2 text-xs font-medium transition"
+                                        :class="
+                                            page.url === t.path
+                                                ? 'bg-indigo-50 text-indigo-700 font-semibold'
+                                                : 'text-slate-700 hover:bg-indigo-50 hover:text-indigo-700'
+                                        "
+                                    >
+                                        {{ t.name }}
+                                    </Link>
+                                </div>
                             </div>
                         </div>
                     </nav>
