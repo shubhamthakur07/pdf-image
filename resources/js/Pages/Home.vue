@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
-import { Search, ShieldCheck, Zap, Lock, PenTool, ArrowRight, Sparkles } from 'lucide-vue-next';
+import { Search, ShieldCheck, Zap, Lock, ArrowRight, Sparkles, Layers } from 'lucide-vue-next';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import ToolIcon from '@/Components/ToolIcon.vue';
 
@@ -13,6 +13,17 @@ const props = defineProps({
 
 const searchQuery = ref('');
 const selectedCategory = ref('All');
+
+const popularShortcuts = [
+    { label: 'Merge PDF', href: '/merge-pdf' },
+    { label: 'Split PDF', href: '/split-pdf' },
+    { label: 'Compress PDF', href: '/compress-pdf' },
+    { label: 'JPG to PDF', href: '/jpg-to-pdf' },
+    { label: 'PDF to JPG', href: '/pdf-to-jpg' },
+    { label: 'Image OCR', href: '/image-to-text' },
+    { label: 'Protect PDF', href: '/protect-pdf' },
+    { label: 'Sign PDF', href: '/sign-pdf' },
+];
 
 const filteredTools = computed(() => {
     const q = searchQuery.value.trim().toLowerCase();
@@ -36,43 +47,68 @@ const filteredTools = computed(() => {
     <AppLayout>
         <!-- Hero Section -->
         <section class="relative overflow-hidden border-b border-slate-200/80 bg-white bg-grid-slate">
-            <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
-                <div class="mx-auto max-w-3xl text-center">
+            <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+                <div class="mx-auto max-w-4xl text-center">
                     <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 shadow-2xs">
                         <ShieldCheck class="h-4 w-4 text-emerald-600" />
-                        <span>Privacy-First Architecture · Files Never Leave Your Device</span>
+                        <span>{{ tools.length }} Free PDF &amp; Image Tools · Files Never Leave Your Device</span>
                     </div>
 
-                    <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-                        Every PDF &amp; E-Sign tool you need,
+                    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+                        All-in-one PDF &amp; Image tools,
                         <span class="bg-gradient-to-r from-indigo-600 to-rose-500 bg-clip-text text-transparent">
                             100% in your browser.
                         </span>
                     </h1>
 
-                    <p class="mt-4 text-base text-slate-600 sm:text-lg">
-                        Sign contracts, merge, split, compress, annotate, OCR, and password-protect PDFs at native speed with zero server uploads.
+                    <p class="mx-auto mt-3 max-w-2xl text-base text-slate-600 sm:text-lg">
+                        Merge, split, compress, convert, OCR, edit, protect &amp; e-sign PDFs and images at native speed with zero server uploads.
                     </p>
 
-                    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-                        <Link
-                            href="/sign-pdf"
-                            class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-rose-600 to-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:opacity-95"
-                        >
-                            <PenTool class="h-4 w-4" />
-                            <span>E-Sign a Document Now</span>
-                            <ArrowRight class="h-4 w-4" />
-                        </Link>
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
                         <a
                             href="#all-tools"
-                            class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                            class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:opacity-95"
                         >
-                            Explore {{ tools.length }} Free Tools
+                            <Layers class="h-4 w-4" />
+                            <span>Explore All {{ tools.length }} Free Tools</span>
+                            <ArrowRight class="h-4 w-4" />
                         </a>
+                        <Link
+                            href="/merge-pdf"
+                            class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                        >
+                            Merge PDF
+                        </Link>
+                        <Link
+                            href="/compress-pdf"
+                            class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                        >
+                            Compress PDF
+                        </Link>
+                        <Link
+                            href="/sign-pdf"
+                            class="inline-flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-3 text-sm font-semibold text-rose-700 transition hover:bg-rose-100"
+                        >
+                            Sign PDF
+                        </Link>
+                    </div>
+
+                    <!-- Popular Feature Shortcuts Strip -->
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+                        <span class="mr-1 text-xs font-semibold text-slate-400">Popular:</span>
+                        <Link
+                            v-for="item in popularShortcuts"
+                            :key="item.href"
+                            :href="item.href"
+                            class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                        >
+                            {{ item.label }}
+                        </Link>
                     </div>
 
                     <!-- Trust Highlights -->
-                    <div class="mt-8 grid grid-cols-1 gap-3 text-xs font-medium text-slate-600 sm:grid-cols-3">
+                    <div class="mt-6 grid grid-cols-1 gap-3 text-xs font-medium text-slate-600 sm:grid-cols-3">
                         <div class="flex items-center justify-center gap-2 rounded-xl bg-slate-50 px-3 py-2 ring-1 ring-slate-200/70">
                             <Lock class="h-4 w-4 text-indigo-600" />
                             <span>Zero Server File Storage</span>

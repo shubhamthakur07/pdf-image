@@ -23,6 +23,15 @@ const isOtherToolActive = computed(() => {
     return (page.props.allTools || []).some((t) => t.path === page.url && !quickHrefs.includes(t.path));
 });
 
+const toolsByCategory = computed(() => {
+    const groups = {};
+    for (const tool of page.props.allTools || []) {
+        if (!groups[tool.category]) groups[tool.category] = [];
+        groups[tool.category].push(tool);
+    }
+    return Object.entries(groups).map(([name, items]) => ({ name, items }));
+});
+
 function openToolsDropdown() {
     if (closeTimer) {
         clearTimeout(closeTimer);
@@ -96,23 +105,30 @@ onBeforeUnmount(() => {
 
                             <div
                                 v-if="toolsDropdownOpen"
-                                class="absolute left-0 top-full z-50 w-[580px] pt-2"
+                                class="absolute left-0 top-full z-50 w-[680px] pt-2"
                             >
-                                <div class="grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl">
-                                    <Link
-                                        v-for="t in page.props.allTools"
-                                        :key="t.slug"
-                                        :href="t.path"
-                                        @click="toolsDropdownOpen = false"
-                                        class="rounded-lg px-2.5 py-2 text-xs font-medium transition"
-                                        :class="
-                                            page.url === t.path
-                                                ? 'bg-indigo-50 text-indigo-700 font-semibold'
-                                                : 'text-slate-700 hover:bg-indigo-50 hover:text-indigo-700'
-                                        "
-                                    >
-                                        {{ t.name }}
-                                    </Link>
+                                <div class="grid grid-cols-3 gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+                                    <div v-for="group in toolsByCategory" :key="group.name" class="space-y-1.5">
+                                        <p class="px-2 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                                            {{ group.name }}
+                                        </p>
+                                        <div class="flex flex-col gap-0.5">
+                                            <Link
+                                                v-for="t in group.items"
+                                                :key="t.slug"
+                                                :href="t.path"
+                                                @click="toolsDropdownOpen = false"
+                                                class="rounded-lg px-2 py-1.5 text-xs font-medium transition"
+                                                :class="
+                                                    page.url === t.path
+                                                        ? 'bg-indigo-50 text-indigo-700 font-semibold'
+                                                        : 'text-slate-700 hover:bg-indigo-50 hover:text-indigo-700'
+                                                "
+                                            >
+                                                {{ t.name }}
+                                            </Link>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -126,10 +142,10 @@ onBeforeUnmount(() => {
                     </div>
 
                     <Link
-                        href="/sign-pdf"
+                        href="/#all-tools"
                         class="hidden rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 sm:inline-flex"
                     >
-                        E-Sign Document
+                        All {{ (page.props.allTools || []).length }} Tools
                     </Link>
 
                     <button
