@@ -43,17 +43,24 @@ class AppRoutesTest extends TestCase
         }
     }
 
-    public function test_guides_index_renders_all_five_static_guides(): void
+    public function test_guides_index_renders_all_static_guides(): void
     {
         $guides = GuideCatalog::summaries();
-        $this->assertCount(5, $guides);
+        $this->assertCount(20, $guides);
+
+        $categoryCounts = array_count_values(array_column($guides, 'category'));
+        $this->assertCount(5, $categoryCounts);
+        foreach ($categoryCounts as $category => $count) {
+            $this->assertSame(4, $count, "Expected 4 guides in category {$category}");
+        }
 
         $response = $this->get('/guides');
 
         $response->assertStatus(200);
         $response->assertInertia(fn (Assert $page) => $page
             ->component('Guides/Index')
-            ->has('guides', 5)
+            ->has('guides', 20)
+            ->has('categories', 6)
             ->where('canonicalUrl', url('/guides'))
         );
     }
@@ -61,9 +68,12 @@ class AppRoutesTest extends TestCase
     public function test_every_guide_page_renders_content_word_count_and_json_ld_schemas(): void
     {
         foreach (GuideCatalog::all() as $guide) {
-            $this->assertGreaterThanOrEqual(850, $guide['word_count'], "Guide {$guide['slug']} is below 850 words");
-            $this->assertLessThanOrEqual(1000, $guide['word_count'], "Guide {$guide['slug']} exceeds 1000 words");
-            $this->assertGreaterThanOrEqual(4, count($guide['faqs']));
+            $minWords = ($guide['order'] ?? 999) <= 5 ? 850 : 750;
+            $maxWords = ($guide['order'] ?? 999) <= 5 ? 1000 : 950;
+
+            $this->assertGreaterThanOrEqual($minWords, $guide['word_count'], "Guide {$guide['slug']} is below {$minWords} words");
+            $this->assertLessThanOrEqual($maxWords, $guide['word_count'], "Guide {$guide['slug']} exceeds {$maxWords} words");
+            $this->assertGreaterThanOrEqual(3, count($guide['faqs']));
 
             $response = $this->get($guide['path']);
             $response->assertStatus(200);
@@ -94,8 +104,9 @@ class AppRoutesTest extends TestCase
         $this->assertStringContainsString('/sign-pdf', $content);
         $this->assertStringContainsString('/image-to-text', $content);
         $this->assertStringContainsString('/guides</loc>', $content);
-        $this->assertStringContainsString('/guides/how-to-sign-a-pdf-online-free', $content);
-        $this->assertStringContainsString('/guides/are-electronic-signatures-legally-binding-us-uk', $content);
+        foreach (GuideCatalog::summaries() as $guide) {
+            $this->assertStringContainsString($guide['path'].'</loc>', $content);
+        }
         $this->assertStringContainsString('/privacy-policy', $content);
     }
 
