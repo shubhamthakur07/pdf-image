@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import { Search, ShieldCheck, Zap, Lock, ArrowRight, Sparkles, Layers } from 'lucide-vue-next';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import ToolIcon from '@/Components/ToolIcon.vue';
@@ -10,6 +10,9 @@ const props = defineProps({
     tools: { type: Array, required: true },
     categories: { type: Array, required: true },
 });
+
+const page = usePage();
+const canonicalUrl = computed(() => page.props.canonicalUrl || '');
 
 const searchQuery = ref('');
 const selectedCategory = ref('All');
@@ -41,7 +44,12 @@ const filteredTools = computed(() => {
 <template>
     <Head>
         <title>{{ seo.title }}</title>
-        <meta name="description" :content="seo.description" />
+        <meta head-key="description" name="description" :content="seo.description" />
+        <link head-key="canonical" rel="canonical" :href="canonicalUrl" />
+        <meta head-key="og:type" property="og:type" content="website" />
+        <meta head-key="og:title" property="og:title" :content="seo.title" />
+        <meta head-key="og:description" property="og:description" :content="seo.description" />
+        <meta head-key="og:url" property="og:url" :content="canonicalUrl" />
     </Head>
 
     <AppLayout>

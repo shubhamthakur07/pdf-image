@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ConverterController;
+use App\Http\Controllers\GuideController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SitemapController;
@@ -12,6 +13,12 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Dynamic SEO Sitemap
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
+// Static File-Based Editorial Guides
+Route::get('/guides', [GuideController::class, 'index'])->name('guides.index');
+Route::get('/guides/{slug}', [GuideController::class, 'show'])
+    ->where('slug', '[a-z0-9\-]+')
+    ->name('guides.show');
 
 // Tool Suite Routes
 foreach (ToolCatalog::all() as $tool) {

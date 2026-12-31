@@ -1,6 +1,6 @@
 <script setup>
-import { ref } from 'vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { ref, computed } from 'vue';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import {
     ShieldCheck,
     CheckCircle2,
@@ -30,12 +30,19 @@ const props = defineProps({
 
 const emit = defineEmits(['process', 'download-again', 'reset']);
 const openFaq = ref(0);
+const page = usePage();
+const canonicalUrl = computed(() => page.props.canonicalUrl || '');
 </script>
 
 <template>
     <Head>
         <title>{{ tool.seo_title }}</title>
-        <meta name="description" :content="tool.seo_description" />
+        <meta head-key="description" name="description" :content="tool.seo_description" />
+        <link head-key="canonical" rel="canonical" :href="canonicalUrl" />
+        <meta head-key="og:type" property="og:type" content="website" />
+        <meta head-key="og:title" property="og:title" :content="tool.seo_title" />
+        <meta head-key="og:description" property="og:description" :content="tool.seo_description" />
+        <meta head-key="og:url" property="og:url" :content="canonicalUrl" />
     </Head>
 
     <AppLayout>

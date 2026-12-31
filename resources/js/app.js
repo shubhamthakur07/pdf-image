@@ -4,7 +4,7 @@ import '../css/app.css';
 import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 
-const appName = import.meta.env.VITE_APP_NAME || 'SignVault PDF';
+const appName = 'SignVault PDF';
 
 createInertiaApp({
     title: (title) => (title ? title : appName),

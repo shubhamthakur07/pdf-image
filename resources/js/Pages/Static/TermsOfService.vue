@@ -1,39 +1,53 @@
 <script setup>
-import { Head } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 
 defineProps({ seo: { type: Object, required: true } });
+
+const page = usePage();
+const canonicalUrl = computed(() => page.props.canonicalUrl || '');
 </script>
 
 <template>
     <Head>
         <title>{{ seo.title }}</title>
-        <meta name="description" :content="seo.description" />
+        <meta head-key="description" name="description" :content="seo.description" />
+        <link head-key="canonical" rel="canonical" :href="canonicalUrl" />
+        <meta head-key="og:title" property="og:title" :content="seo.title" />
+        <meta head-key="og:description" property="og:description" :content="seo.description" />
+        <meta head-key="og:url" property="og:url" :content="canonicalUrl" />
     </Head>
 
     <AppLayout>
         <article class="mx-auto max-w-3xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
             <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Terms of Service</h1>
+            <p class="text-sm text-slate-500">Last updated: December 28, 2026</p>
 
-            <section class="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700">
+            <section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 sm:p-8">
                 <h2 class="text-lg font-bold text-slate-900">1. Acceptance of Terms</h2>
                 <p>
-                    By accessing or using SignVault PDF, you agree to be bound by these Terms of Service and applicable laws in your jurisdiction.
+                    By accessing or using SignVault PDF, our browser-based PDF utilities, or our educational <Link href="/guides" class="font-semibold text-indigo-600 underline">Guides</Link>, you agree to be bound by these Terms of Service and all applicable local, national, and international laws.
                 </p>
 
                 <h2 class="pt-3 text-lg font-bold text-slate-900">2. Authorized Document Use</h2>
                 <p>
-                    You represent that you own or have legal permission to edit, sign, convert, encrypt, or unlock any document you process using our browser utilities. Unlocking a password-protected PDF requires providing the valid existing password.
+                    You represent and warrant that you own or hold lawful authorization to view, edit, sign, convert, watermark, encrypt, or unlock any document or image you process using SignVault PDF. Unlocking a password-protected PDF requires entering the valid existing password; our tools do not bypass unknown encryption.
                 </p>
 
-                <h2 class="pt-3 text-lg font-bold text-slate-900">3. Electronic Signatures Disclaimer</h2>
+                <h2 class="pt-3 text-lg font-bold text-slate-900">3. Electronic Signatures &amp; Educational Guides Disclaimer</h2>
                 <p>
-                    SignVault PDF embeds visual electronic signatures, initials, dates, and annotations directly into PDF files. Users are responsible for verifying compliance with local e-signature regulations (such as ESIGN, UETA, or eIDAS) where specific audit-trail certificates are required.
+                    SignVault PDF embeds visual electronic signatures, initials, dates, and annotations directly into PDF files inside your browser. While simple electronic signatures are widely recognized under the US ESIGN Act, UETA, and UK eIDAS for most commercial and personal documents, certain deeds, wills, or regulated filings require notarization, physical witnessing, or Qualified Electronic Signatures. Users are responsible for confirming legal suitability for their specific transaction. Our articles and guides are provided for educational purposes and do not constitute legal advice.
                 </p>
 
-                <h2 class="pt-3 text-lg font-bold text-slate-900">4. Service Availability</h2>
+                <h2 class="pt-3 text-lg font-bold text-slate-900">4. Acceptable Use &amp; Service Availability</h2>
                 <p>
-                    Tools are provided "as is" without warranties of any kind. Always retain a backup copy of important original documents before modifying or encrypting them.
+                    Tools and informational content are provided on an "as is" and "as available" basis without warranties of any kind. Always retain an unmodified backup copy of important original files before editing, compressing, or encrypting them. You agree not to automate abusive requests against optional server conversion endpoints or interfere with site availability.
+                </p>
+
+                <h2 class="pt-3 text-lg font-bold text-slate-900">5. Limitation of Liability &amp; Contact</h2>
+                <p>
+                    To the maximum extent permitted by applicable law, SignVault PDF shall not be liable for any indirect, incidental, or consequential damages arising from your use of client-side tools or reliance on editorial guides. Questions about these terms may be sent via our <Link href="/contact" class="font-semibold text-indigo-600 underline">Contact Us</Link> page.
                 </p>
             </section>
         </article>

@@ -16,7 +16,10 @@ const quickNav = [
     { label: 'Compress', href: '/compress-pdf' },
     { label: 'PDF to JPG', href: '/pdf-to-jpg' },
     { label: 'Image OCR', href: '/image-to-text' },
+    { label: 'Guides', href: '/guides', prefixMatch: true },
 ];
+
+const isGuidesActive = computed(() => page.url === '/guides' || page.url.startsWith('/guides/'));
 
 const isOtherToolActive = computed(() => {
     const quickHrefs = quickNav.map((i) => i.href);
@@ -74,7 +77,7 @@ onBeforeUnmount(() => {
                             :href="item.href"
                             class="rounded-lg px-3 py-1.5 text-sm font-medium transition"
                             :class="[
-                                page.url === item.href
+                                (item.prefixMatch ? isGuidesActive : page.url === item.href)
                                     ? 'bg-indigo-50 text-indigo-700'
                                     : item.highlight
                                         ? 'text-rose-600 hover:bg-rose-50 font-semibold'
@@ -162,6 +165,16 @@ onBeforeUnmount(() => {
 
             <!-- Mobile Drawer -->
             <div v-if="mobileOpen" class="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
+                <div class="mb-3 border-b border-slate-100 pb-3">
+                    <Link
+                        href="/guides"
+                        @click="mobileOpen = false"
+                        class="flex items-center justify-between rounded-lg bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700"
+                    >
+                        <span>Guides &amp; Tutorials</span>
+                        <span class="text-xs">Read all &rarr;</span>
+                    </Link>
+                </div>
                 <div class="grid grid-cols-2 gap-2">
                     <Link
                         v-for="t in page.props.allTools"
@@ -189,7 +202,7 @@ onBeforeUnmount(() => {
         <!-- Footer -->
         <footer class="mt-16 border-t border-slate-200 bg-white">
             <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-                <div class="grid gap-8 md:grid-cols-4">
+                <div class="grid gap-8 md:grid-cols-5">
                     <div class="md:col-span-2">
                         <Link href="/" class="flex items-center gap-2.5">
                             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-rose-500 text-white">
@@ -198,7 +211,7 @@ onBeforeUnmount(() => {
                             <span class="text-base font-extrabold text-slate-900">SignVault PDF</span>
                         </Link>
                         <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-600">
-                            Privacy-first PDF &amp; E-Signature studio. All PDF signing, merging, splitting, compression, OCR, and conversion happens directly inside your browser — keeping your confidential files private.
+                            Privacy-first PDF &amp; E-Signature studio for US and UK users. All PDF signing, merging, splitting, compression, OCR, and conversion happens directly inside your browser — keeping your confidential files private.
                         </p>
                     </div>
 
@@ -209,7 +222,20 @@ onBeforeUnmount(() => {
                             <li><Link href="/merge-pdf" class="hover:text-indigo-600">Merge PDF</Link></li>
                             <li><Link href="/split-pdf" class="hover:text-indigo-600">Split PDF</Link></li>
                             <li><Link href="/compress-pdf" class="hover:text-indigo-600">Compress PDF</Link></li>
+                            <li><Link href="/protect-pdf" class="hover:text-indigo-600">Protect PDF</Link></li>
                             <li><Link href="/image-to-text" class="hover:text-indigo-600">Image to Text (OCR)</Link></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs font-bold tracking-wider text-slate-900 uppercase">Guides</h3>
+                        <ul class="mt-3 space-y-2 text-sm text-slate-600">
+                            <li><Link href="/guides" class="font-medium text-indigo-600 hover:underline">All PDF Guides</Link></li>
+                            <li><Link href="/guides/how-to-sign-a-pdf-online-free" class="hover:text-indigo-600">Sign a PDF Online Free</Link></li>
+                            <li><Link href="/guides/are-electronic-signatures-legally-binding-us-uk" class="hover:text-indigo-600">US &amp; UK E-Sign Laws</Link></li>
+                            <li><Link href="/guides/how-to-add-handwritten-signature-to-jpg-png" class="hover:text-indigo-600">Sign JPG &amp; PNG Images</Link></li>
+                            <li><Link href="/guides/pdf-security-best-practices-protect-contracts" class="hover:text-indigo-600">PDF Security Best Practices</Link></li>
+                            <li><Link href="/guides/how-to-compress-merge-and-sign-pdf-files" class="hover:text-indigo-600">Compress, Merge &amp; Sign</Link></li>
                         </ul>
                     </div>
 
@@ -217,9 +243,9 @@ onBeforeUnmount(() => {
                         <h3 class="text-xs font-bold tracking-wider text-slate-900 uppercase">Company &amp; Legal</h3>
                         <ul class="mt-3 space-y-2 text-sm text-slate-600">
                             <li><Link href="/about" class="hover:text-indigo-600">About Us</Link></li>
+                            <li><Link href="/contact" class="hover:text-indigo-600">Contact Us</Link></li>
                             <li><Link href="/privacy-policy" class="hover:text-indigo-600">Privacy Policy</Link></li>
                             <li><Link href="/terms-of-service" class="hover:text-indigo-600">Terms of Service</Link></li>
-                            <li><Link href="/contact" class="hover:text-indigo-600">Contact Us</Link></li>
                             <li><a href="/sitemap.xml" class="hover:text-indigo-600">XML Sitemap</a></li>
                         </ul>
                     </div>

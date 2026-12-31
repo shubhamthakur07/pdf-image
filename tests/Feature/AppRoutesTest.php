@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Support\GuideCatalog;
 use App\Support\ToolCatalog;
 use Illuminate\Http\UploadedFile;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -9,7 +10,7 @@ use Tests\TestCase;
 
 class AppRoutesTest extends TestCase
 {
-    public function test_homepage_renders_all_tools(): void
+    public function test_homepage_renders_all_tools_and_canonical_without_laravel_suffix(): void
     {
         $response = $this->get('/');
 
@@ -18,7 +19,12 @@ class AppRoutesTest extends TestCase
             ->component('Home')
             ->has('tools', count(ToolCatalog::all()))
             ->has('categories', count(ToolCatalog::CATEGORIES))
+            ->where('canonicalUrl', url('/'))
         );
+
+        $html = $response->getContent();
+        $this->assertStringContainsString('<link head-key="canonical" rel="canonical" inertia="canonical" href="'.url('/').'" />', $html);
+        $this->assertStringNotContainsString('- Laravel', $html);
     }
 
     public function test_every_tool_route_renders_inertia_page_and_seo(): void
@@ -32,11 +38,51 @@ class AppRoutesTest extends TestCase
                 ->where('tool.slug', $tool['slug'])
                 ->where('seo.title', $tool['seo_title'])
                 ->where('seo.description', $tool['seo_description'])
+                ->where('canonicalUrl', url($tool['path']))
             );
         }
     }
 
-    public function test_sitemap_xml_lists_all_tools_and_static_pages(): void
+    public function test_guides_index_renders_all_five_static_guides(): void
+    {
+        $guides = GuideCatalog::summaries();
+        $this->assertCount(5, $guides);
+
+        $response = $this->get('/guides');
+
+        $response->assertStatus(200);
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('Guides/Index')
+            ->has('guides', 5)
+            ->where('canonicalUrl', url('/guides'))
+        );
+    }
+
+    public function test_every_guide_page_renders_content_word_count_and_json_ld_schemas(): void
+    {
+        foreach (GuideCatalog::all() as $guide) {
+            $this->assertGreaterThanOrEqual(850, $guide['word_count'], "Guide {$guide['slug']} is below 850 words");
+            $this->assertLessThanOrEqual(1000, $guide['word_count'], "Guide {$guide['slug']} exceeds 1000 words");
+            $this->assertGreaterThanOrEqual(4, count($guide['faqs']));
+
+            $response = $this->get($guide['path']);
+            $response->assertStatus(200);
+            $response->assertInertia(fn (Assert $page) => $page
+                ->component('Guides/Show')
+                ->where('guide.slug', $guide['slug'])
+                ->where('canonicalUrl', url($guide['path']))
+                ->has('jsonLd', 3)
+            );
+
+            $html = $response->getContent();
+            $this->assertStringContainsString('"@type":"Article"', $html);
+            $this->assertStringContainsString('"@type":"BreadcrumbList"', $html);
+            $this->assertStringContainsString('"@type":"FAQPage"', $html);
+            $this->assertStringContainsString('<link head-key="canonical" rel="canonical" inertia="canonical" href="'.url($guide['path']).'" />', $html);
+        }
+    }
+
+    public function test_sitemap_xml_lists_tools_guides_and_static_pages(): void
     {
         $response = $this->get('/sitemap.xml');
 
@@ -47,13 +93,29 @@ class AppRoutesTest extends TestCase
         $this->assertStringContainsString('<urlset', $content);
         $this->assertStringContainsString('/sign-pdf', $content);
         $this->assertStringContainsString('/image-to-text', $content);
+        $this->assertStringContainsString('/guides</loc>', $content);
+        $this->assertStringContainsString('/guides/how-to-sign-a-pdf-online-free', $content);
+        $this->assertStringContainsString('/guides/are-electronic-signatures-legally-binding-us-uk', $content);
         $this->assertStringContainsString('/privacy-policy', $content);
+    }
+
+    public function test_robots_txt_allows_public_blocks_private_and_references_sitemap(): void
+    {
+        $robots = file_get_contents(public_path('robots.txt'));
+
+        $this->assertIsString($robots);
+        $this->assertStringContainsString('Allow: /', $robots);
+        $this->assertStringContainsString('Disallow: /admin/', $robots);
+        $this->assertStringContainsString('Disallow: /api/', $robots);
+        $this->assertStringContainsString('Sitemap: /sitemap.xml', $robots);
     }
 
     public function test_static_pages_and_contact_submission(): void
     {
         foreach (['/about', '/privacy-policy', '/terms-of-service', '/contact'] as $path) {
-            $this->get($path)->assertStatus(200);
+            $res = $this->get($path);
+            $res->assertStatus(200);
+            $this->assertStringContainsString('href="'.url($path).'"', $res->getContent());
         }
 
         $post = $this->post('/contact', [

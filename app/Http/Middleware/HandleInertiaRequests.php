@@ -19,7 +19,8 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            'appName' => config('app.name', 'SignVault PDF'),
+            'appName' => 'SignVault PDF',
+            'canonicalUrl' => fn () => $request->url(),
             'ads' => config('ads'),
             'allTools' => fn () => ToolCatalog::summaries(),
             'categories' => ToolCatalog::CATEGORIES,

@@ -3,11 +3,24 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title inertia>{{ $page['props']['seo']['title'] ?? 'SignVault PDF — Private All-in-One PDF & E-Signature Suite' }}</title>
-        <meta name="description" inertia content="{{ $page['props']['seo']['description'] ?? 'Free, privacy-first PDF editor, e-signature, merger, splitter, compressor, and OCR toolset running 100% in your browser.' }}" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" inertia content="{{ $page['props']['seo']['title'] ?? 'SignVault PDF — Private All-in-One PDF & E-Signature Suite' }}" />
-        <meta property="og:description" inertia content="{{ $page['props']['seo']['description'] ?? 'Process, edit, convert, and e-sign PDFs securely in your browser with zero file uploads.' }}" />
+        @php
+            $seoTitle = $page['props']['seo']['title'] ?? 'SignVault PDF — Private All-in-One PDF & E-Signature Suite';
+            $seoDescription = $page['props']['seo']['description'] ?? 'Free, privacy-first PDF editor, e-signature, merger, splitter, compressor, and OCR toolset running 100% in your browser.';
+            $canonicalUrl = $page['props']['canonicalUrl'] ?? url()->current();
+            $ogType = $page['props']['seo']['og_type'] ?? 'website';
+            $jsonLdItems = $page['props']['jsonLd'] ?? [];
+        @endphp
+        <title inertia>{{ $seoTitle }}</title>
+        <meta head-key="description" name="description" inertia="description" content="{{ $seoDescription }}" />
+        <link head-key="canonical" rel="canonical" inertia="canonical" href="{{ $canonicalUrl }}" />
+        <meta head-key="og:type" property="og:type" inertia="og:type" content="{{ $ogType }}" />
+        <meta head-key="og:title" property="og:title" inertia="og:title" content="{{ $seoTitle }}" />
+        <meta head-key="og:description" property="og:description" inertia="og:description" content="{{ $seoDescription }}" />
+        <meta head-key="og:url" property="og:url" inertia="og:url" content="{{ $canonicalUrl }}" />
+
+        @foreach($jsonLdItems as $idx => $schema)
+            <script inertia="json-ld-{{ $idx }}" type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+        @endforeach
 
         <!-- UI & Cursive Signature Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />

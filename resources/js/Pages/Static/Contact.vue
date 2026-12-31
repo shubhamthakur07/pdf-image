@@ -1,4 +1,5 @@
 <script setup>
+import { computed } from 'vue';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { CheckCircle2, Send } from 'lucide-vue-next';
 import AppLayout from '@/Layouts/AppLayout.vue';
@@ -6,6 +7,7 @@ import AppLayout from '@/Layouts/AppLayout.vue';
 defineProps({ seo: { type: Object, required: true } });
 
 const page = usePage();
+const canonicalUrl = computed(() => page.props.canonicalUrl || '');
 const form = useForm({
     name: '',
     email: '',
@@ -24,14 +26,18 @@ function submit() {
 <template>
     <Head>
         <title>{{ seo.title }}</title>
-        <meta name="description" :content="seo.description" />
+        <meta head-key="description" name="description" :content="seo.description" />
+        <link head-key="canonical" rel="canonical" :href="canonicalUrl" />
+        <meta head-key="og:title" property="og:title" :content="seo.title" />
+        <meta head-key="og:description" property="og:description" :content="seo.description" />
+        <meta head-key="og:url" property="og:url" :content="canonicalUrl" />
     </Head>
 
     <AppLayout>
         <div class="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
             <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Contact Us</h1>
             <p class="mt-2 text-sm text-slate-600">
-                Have a feature request, bug report, or enterprise integration question? Send us a note below.
+                Have a feature request, bug report, privacy question, or feedback on our guides? Send us a note below and our team will reply within 1–2 business days.
             </p>
 
             <div
