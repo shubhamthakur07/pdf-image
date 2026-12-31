@@ -139,32 +139,32 @@ function resetTool() {
                     @remove-file="resetTool"
                 />
 
-                <div v-if="extractedPreview" class="rounded-2xl border border-slate-200 bg-white p-4">
-                    <p class="mb-2 text-xs font-bold text-slate-500 uppercase">Browser Mode Content Preview</p>
-                    <pre class="max-h-60 overflow-auto whitespace-pre-wrap rounded-xl bg-slate-50 p-3 text-xs text-slate-700">{{ extractedPreview }}</pre>
+                <div v-if="extractedPreview" class="rounded-lg border border-[#E5E7EB] bg-white p-4">
+                    <p class="mb-2 text-xs font-semibold text-[#5B6470] uppercase">Browser Mode Content Preview</p>
+                    <pre class="max-h-60 overflow-auto whitespace-pre-wrap rounded-md border border-[#E5E7EB] bg-[#F8F9FA] p-3 text-xs text-[#2B3038]">{{ extractedPreview }}</pre>
                 </div>
             </div>
         </template>
 
         <template #sidebar>
             <div class="space-y-3">
-                <h2 class="text-sm font-bold text-slate-900">Conversion Engine</h2>
+                <h2 class="font-sans text-sm font-bold text-[#1A1D21]">Conversion Engine</h2>
 
-                <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-xs" :class="engineMode === 'browser' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200'">
-                    <input v-model="engineMode" type="radio" value="browser" class="mt-0.5 text-indigo-600" />
+                <label class="flex cursor-pointer items-start gap-2.5 rounded-md border p-3 text-xs transition-colors" :class="engineMode === 'browser' ? 'border-[#0F6E56] bg-[#0F6E56]/5' : 'border-[#E5E7EB]'">
+                    <input v-model="engineMode" type="radio" value="browser" class="mt-0.5 accent-[#0F6E56]" />
                     <div>
-                        <p class="font-bold text-slate-900">Browser Mode (Zero Upload)</p>
-                        <p class="text-slate-500">Extracts .docx, .txt, and .csv locally via JSZip + jsPDF.</p>
+                        <p class="font-semibold text-[#1A1D21]">Browser Mode (Zero Upload)</p>
+                        <p class="text-[#5B6470]">Extracts .docx, .txt, and .csv locally via JSZip + jsPDF.</p>
                     </div>
                 </label>
 
-                <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-xs" :class="engineMode === 'server' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200'">
-                    <input v-model="engineMode" type="radio" value="server" class="mt-0.5 text-indigo-600" />
+                <label class="flex cursor-pointer items-start gap-2.5 rounded-md border p-3 text-xs transition-colors" :class="engineMode === 'server' ? 'border-[#0F6E56] bg-[#0F6E56]/5' : 'border-[#E5E7EB]'">
+                    <input v-model="engineMode" type="radio" value="server" class="mt-0.5 accent-[#0F6E56]" />
                     <div>
-                        <p class="font-bold text-slate-900">Server LibreOffice Adapter</p>
-                        <p class="text-slate-500">
-                            Route: <code class="bg-slate-100 px-1 rounded">/api/convert/office-to-pdf</code>
-                            <span class="mt-1 block font-semibold" :class="libreOfficeReady ? 'text-emerald-600' : 'text-amber-600'">
+                        <p class="font-semibold text-[#1A1D21]">Server LibreOffice Adapter</p>
+                        <p class="text-[#5B6470]">
+                            Route: <code class="rounded bg-[#F3F4F6] px-1 text-[#1A1D21]">/api/convert/office-to-pdf</code>
+                            <span class="mt-1 block font-semibold" :class="libreOfficeReady ? 'text-[#0F6E56]' : 'text-[#5B6470]'">
                                 {{ libreOfficeReady ? 'LibreOffice detected on server' : 'LibreOffice not installed (adapter ready)' }}
                             </span>
                         </p>

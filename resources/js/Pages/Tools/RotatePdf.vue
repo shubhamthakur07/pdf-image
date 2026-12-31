@@ -101,9 +101,9 @@ function resetTool() {
                 @files-selected="onFilesSelected"
             />
             <div v-else class="space-y-4">
-                <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs">
-                    <span class="font-semibold text-slate-800">{{ file?.name }}</span>
-                    <button type="button" @click="resetTool" class="font-semibold text-rose-600 hover:underline">Change File</button>
+                <div class="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs">
+                    <span class="font-semibold text-[#1A1D21]">{{ file?.name }}</span>
+                    <button type="button" @click="resetTool" class="font-semibold text-[#0F6E56] hover:underline">Change File</button>
                 </div>
                 <PdfThumbnailGrid :pages="pages" allow-rotate @rotate-page="onRotatePage" />
             </div>
@@ -111,13 +111,13 @@ function resetTool() {
 
         <template #sidebar>
             <div>
-                <h2 class="text-sm font-bold text-slate-900">Rotate All Pages</h2>
+                <h2 class="font-sans text-sm font-bold text-[#1A1D21]">Rotate All Pages</h2>
                 <div class="mt-3 grid grid-cols-3 gap-2">
                     <button
                         type="button"
                         :disabled="!pdfBytes"
                         @click="rotateAll(-90)"
-                        class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                        class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] p-2 text-xs font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40"
                     >
                         <RotateCcw class="h-4 w-4" />
                         270° (-90°)
@@ -126,7 +126,7 @@ function resetTool() {
                         type="button"
                         :disabled="!pdfBytes"
                         @click="rotateAll(90)"
-                        class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                        class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] p-2 text-xs font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40"
                     >
                         <RotateCw class="h-4 w-4" />
                         90° CW
@@ -135,7 +135,7 @@ function resetTool() {
                         type="button"
                         :disabled="!pdfBytes"
                         @click="rotateAll(180)"
-                        class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 p-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                        class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] p-2 text-xs font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40"
                     >
                         <RotateCw class="h-4 w-4" />
                         180°

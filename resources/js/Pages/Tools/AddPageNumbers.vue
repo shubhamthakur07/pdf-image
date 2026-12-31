@@ -111,9 +111,9 @@ function resetTool() {
                 />
 
                 <!-- Visual Placement Preview -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6">
-                    <p class="text-xs font-bold tracking-wide text-slate-500 uppercase">Page Placement Preview</p>
-                    <div class="relative mx-auto mt-4 flex h-64 w-48 flex-col justify-between rounded-xl border border-slate-300 bg-slate-50 p-4 shadow-inner">
+                <div class="rounded-lg border border-[#E5E7EB] bg-white p-6">
+                    <p class="text-xs font-semibold tracking-wide text-[#5B6470] uppercase">Page Placement Preview</p>
+                    <div class="relative mx-auto mt-4 flex h-64 w-48 flex-col justify-between rounded-md border border-[#D1D5DB] bg-[#F8F9FA] p-4">
                         <div class="flex justify-between text-[11px] font-semibold" :style="{ color }">
                             <span>{{ position === 'top-left' ? 'Page 1 of N' : '' }}</span>
                             <span>{{ position === 'top-center' ? 'Page 1 of N' : '' }}</span>
@@ -138,15 +138,15 @@ function resetTool() {
         <template #sidebar>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Position</label>
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Position</label>
                     <div class="mt-2 grid grid-cols-3 gap-1.5">
                         <button
                             v-for="pos in positions"
                             :key="pos.id"
                             type="button"
                             @click="position = pos.id"
-                            class="rounded-lg border px-2 py-2 text-[11px] font-semibold transition"
-                            :class="position === pos.id ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600 hover:bg-slate-50'"
+                            class="min-h-[36px] rounded-md border px-2 py-1.5 text-[11px] font-semibold transition-colors"
+                            :class="position === pos.id ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470] hover:bg-[#F8F9FA]'"
                         >
                             {{ pos.label }}
                         </button>
@@ -154,8 +154,8 @@ function resetTool() {
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Format</label>
-                    <select v-model="format" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Format</label>
+                    <select v-model="format" class="mt-1.5 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none">
                         <option value="n">1, 2, 3...</option>
                         <option value="page-n">Page 1, Page 2...</option>
                         <option value="n-slash-total">1 / 10, 2 / 10...</option>
@@ -165,23 +165,23 @@ function resetTool() {
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700">Start Number</label>
-                        <input v-model.number="startNumber" type="number" min="1" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                        <label class="block text-xs font-semibold text-[#1A1D21]">Start Number</label>
+                        <input v-model.number="startNumber" type="number" min="1" class="mt-1 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none" />
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700">From Page</label>
-                        <input v-model.number="startPage" type="number" min="1" :max="pageCount || 999" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                        <label class="block text-xs font-semibold text-[#1A1D21]">From Page</label>
+                        <input v-model.number="startPage" type="number" min="1" :max="pageCount || 999" class="mt-1 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none" />
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700">Font Size ({{ fontSize }}pt)</label>
-                        <input v-model.number="fontSize" type="range" min="8" max="24" class="mt-2 w-full" />
+                        <label class="block text-xs font-semibold text-[#1A1D21]">Font Size ({{ fontSize }}pt)</label>
+                        <input v-model.number="fontSize" type="range" min="8" max="24" class="mt-2 w-full accent-[#0F6E56]" />
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700">Text Color</label>
-                        <input v-model="color" type="color" class="mt-1 h-8 w-full rounded border border-slate-200" />
+                        <label class="block text-xs font-semibold text-[#1A1D21]">Text Color</label>
+                        <input v-model="color" type="color" class="mt-1 h-8 w-full rounded-md border border-[#D1D5DB]" />
                     </div>
                 </div>
             </div>

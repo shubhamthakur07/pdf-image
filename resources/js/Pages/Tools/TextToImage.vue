@@ -159,20 +159,20 @@ async function handleDownload() {
     >
         <template #main>
             <div class="space-y-4">
-                <div class="rounded-2xl border border-slate-200 bg-white p-4">
-                    <label class="block text-xs font-bold text-slate-500 uppercase">Your Text</label>
+                <div class="rounded-lg border border-[#E5E7EB] bg-white p-4">
+                    <label class="block text-xs font-semibold text-[#5B6470] uppercase">Your Text</label>
                     <textarea
                         v-model="text"
                         rows="3"
-                        class="mt-2 w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                        class="mt-2 w-full rounded-md border border-[#D1D5DB] p-3 text-sm text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none"
                         placeholder="Type quote, title, or announcement..."
                     ></textarea>
                 </div>
 
-                <div class="flex items-center justify-center rounded-2xl border border-slate-200 bg-slate-200/70 p-4">
+                <div class="flex items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#F3F4F6] p-4">
                     <canvas
                         ref="canvasRef"
-                        class="max-h-[460px] max-w-full rounded-xl shadow-lg"
+                        class="max-h-[460px] max-w-full rounded-md border border-[#D1D5DB] shadow-sm"
                     ></canvas>
                 </div>
             </div>
@@ -181,40 +181,40 @@ async function handleDownload() {
         <template #sidebar>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Canvas Size</label>
-                    <select v-model="sizePreset" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Canvas Size</label>
+                    <select v-model="sizePreset" class="mt-1 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none">
                         <option v-for="(val, key) in sizeMap" :key="key" :value="key">{{ val.label }}</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Font Family</label>
-                    <select v-model="fontFamily" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Font Family</label>
+                    <select v-model="fontFamily" class="mt-1 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none">
                         <option v-for="f in fonts" :key="f.id" :value="f.id">{{ f.label }}</option>
                     </select>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700">Size ({{ fontSize }}px)</label>
-                        <input v-model.number="fontSize" type="range" min="24" max="120" class="mt-2 w-full" />
+                        <label class="block text-xs font-semibold text-[#1A1D21]">Size ({{ fontSize }}px)</label>
+                        <input v-model.number="fontSize" type="range" min="24" max="120" class="mt-2 w-full accent-[#0F6E56]" />
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700">Text Color</label>
-                        <input v-model="textColor" type="color" class="mt-1 h-8 w-full rounded border border-slate-200" />
+                        <label class="block text-xs font-semibold text-[#1A1D21]">Text Color</label>
+                        <input v-model="textColor" type="color" class="mt-1 h-8 w-full rounded-md border border-[#D1D5DB]" />
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Alignment</label>
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Alignment</label>
                     <div class="mt-1.5 grid grid-cols-3 gap-1.5">
                         <button
                             v-for="a in ['left', 'center', 'right']"
                             :key="a"
                             type="button"
                             @click="align = a"
-                            class="rounded-lg border py-1.5 text-xs font-semibold capitalize"
-                            :class="align === a ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'"
+                            class="min-h-[34px] rounded-md border py-1.5 text-xs font-semibold capitalize"
+                            :class="align === a ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470]'"
                         >
                             {{ a }}
                         </button>
@@ -222,15 +222,15 @@ async function handleDownload() {
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Background</label>
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Background</label>
                     <div class="mt-1.5 grid grid-cols-2 gap-2">
-                        <button type="button" @click="bgMode = 'gradient'" class="rounded-lg border py-1.5 text-xs font-semibold" :class="bgMode === 'gradient' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200'">Gradient</button>
-                        <button type="button" @click="bgMode = 'solid'" class="rounded-lg border py-1.5 text-xs font-semibold" :class="bgMode === 'solid' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200'">Solid</button>
+                        <button type="button" @click="bgMode = 'gradient'" class="min-h-[34px] rounded-md border py-1.5 text-xs font-semibold" :class="bgMode === 'gradient' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470]'">Gradient</button>
+                        <button type="button" @click="bgMode = 'solid'" class="min-h-[34px] rounded-md border py-1.5 text-xs font-semibold" :class="bgMode === 'solid' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470]'">Solid</button>
                     </div>
 
                     <div class="mt-2 flex items-center gap-2">
-                        <input v-model="bgColor1" type="color" class="h-8 w-full rounded border" />
-                        <input v-if="bgMode === 'gradient'" v-model="bgColor2" type="color" class="h-8 w-full rounded border" />
+                        <input v-model="bgColor1" type="color" class="h-8 w-full rounded-md border border-[#D1D5DB]" />
+                        <input v-if="bgMode === 'gradient'" v-model="bgColor2" type="color" class="h-8 w-full rounded-md border border-[#D1D5DB]" />
                     </div>
 
                     <div v-if="bgMode === 'gradient'" class="mt-2 flex gap-1.5">
@@ -239,17 +239,17 @@ async function handleDownload() {
                             :key="idx"
                             type="button"
                             @click="bgColor1 = pair[0]; bgColor2 = pair[1]"
-                            class="h-6 flex-1 rounded-md border border-white shadow-2xs"
+                            class="h-6 flex-1 rounded border border-[#E5E7EB]"
                             :style="{ background: `linear-gradient(135deg, ${pair[0]}, ${pair[1]})` }"
                         ></button>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Export Format</label>
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Export Format</label>
                     <div class="mt-1.5 grid grid-cols-2 gap-2">
-                        <button type="button" @click="format = 'png'" class="rounded-lg border py-1.5 text-xs font-bold" :class="format === 'png' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200'">PNG</button>
-                        <button type="button" @click="format = 'jpeg'" class="rounded-lg border py-1.5 text-xs font-bold" :class="format === 'jpeg' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200'">JPG</button>
+                        <button type="button" @click="format = 'png'" class="min-h-[34px] rounded-md border py-1.5 text-xs font-semibold" :class="format === 'png' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470]'">PNG</button>
+                        <button type="button" @click="format = 'jpeg'" class="min-h-[34px] rounded-md border py-1.5 text-xs font-semibold" :class="format === 'jpeg' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470]'">JPG</button>
                     </div>
                 </div>
             </div>

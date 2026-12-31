@@ -119,9 +119,9 @@ function resetTool() {
                 @files-selected="onFilesSelected"
             />
             <div v-else class="space-y-4">
-                <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs">
-                    <span class="font-semibold text-slate-800">Click thumbnails to mark for removal</span>
-                    <button type="button" @click="resetTool" class="font-semibold text-rose-600 hover:underline">Change File</button>
+                <div class="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs">
+                    <span class="font-semibold text-[#1A1D21]">Click thumbnails to mark for removal</span>
+                    <button type="button" @click="resetTool" class="font-semibold text-[#0F6E56] hover:underline">Change File</button>
                 </div>
                 <PdfThumbnailGrid
                     :pages="pages"
@@ -134,26 +134,26 @@ function resetTool() {
 
         <template #sidebar>
             <div>
-                <h2 class="text-sm font-bold text-slate-900">Pages to Remove</h2>
-                <p class="mt-1 text-xs text-slate-500">Click thumbnails or enter page numbers (e.g. 1, 3-5).</p>
+                <h2 class="font-sans text-sm font-bold text-[#1A1D21]">Pages to Remove</h2>
+                <p class="mt-1 text-xs text-[#5B6470]">Click thumbnails or enter page numbers (e.g. 1, 3-5).</p>
                 <input
                     v-model="rangeText"
                     type="text"
                     placeholder="e.g. 2, 4-6"
                     @input="applyRangeText"
-                    class="mt-3 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                    class="mt-3 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none"
                 />
             </div>
-            <div class="space-y-1 border-t border-slate-100 pt-3 text-xs text-slate-600">
+            <div class="space-y-1 border-t border-[#E5E7EB] pt-3 text-xs text-[#5B6470]">
                 <div class="flex justify-between">
                     <span>Total pages:</span>
-                    <span class="font-bold">{{ pages.length }}</span>
+                    <span class="font-bold text-[#1A1D21]">{{ pages.length }}</span>
                 </div>
-                <div class="flex justify-between text-red-600">
+                <div class="flex justify-between text-red-700">
                     <span>Marked for deletion:</span>
                     <span class="font-bold">{{ selectedCount }}</span>
                 </div>
-                <div class="flex justify-between text-emerald-700">
+                <div class="flex justify-between text-[#0F6E56]">
                     <span>Pages remaining:</span>
                     <span class="font-bold">{{ Math.max(0, pages.length - selectedCount) }}</span>
                 </div>

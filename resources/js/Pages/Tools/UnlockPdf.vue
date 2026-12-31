@@ -87,20 +87,20 @@ function resetTool() {
 
         <template #sidebar>
             <div class="space-y-3">
-                <label class="block text-xs font-bold text-slate-700">Current PDF Password</label>
+                <label class="block text-xs font-semibold text-[#1A1D21]">Current PDF Password</label>
                 <div class="relative">
                     <input
                         v-model="password"
                         :type="showPassword ? 'text' : 'password'"
                         placeholder="Enter existing password"
-                        class="w-full rounded-xl border border-slate-300 py-2 pl-3 pr-9 text-xs"
+                        class="w-full rounded-md border border-[#D1D5DB] py-2 pl-3 pr-9 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none"
                     />
-                    <button type="button" @click="showPassword = !showPassword" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400">
+                    <button type="button" @click="showPassword = !showPassword" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5B6470]">
                         <EyeOff v-if="showPassword" class="h-4 w-4" />
                         <Eye v-else class="h-4 w-4" />
                     </button>
                 </div>
-                <p class="text-[11px] leading-relaxed text-slate-500">
+                <p class="text-[11px] leading-relaxed text-[#5B6470]">
                     For authorized owners: strips the password prompt so you can merge, sign, or print freely.
                 </p>
             </div>

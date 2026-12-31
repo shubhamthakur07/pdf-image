@@ -8,7 +8,7 @@ const props = defineProps({
         required: true, // [{ id, pageNumber, dataUrl, rotation: 0, selected: false }]
     },
     selectable: { type: Boolean, default: false },
-    selectTone: { type: String, default: 'indigo' }, // 'indigo' | 'red'
+    selectTone: { type: String, default: 'accent' }, // 'accent' | 'indigo' | 'red'
     draggable: { type: Boolean, default: false },
     allowRotate: { type: Boolean, default: false },
     allowDelete: { type: Boolean, default: false },
@@ -37,10 +37,10 @@ function onDrop(targetIdx) {
 }
 
 function cardBorderClass(page) {
-    if (!props.selectable || !page.selected) return 'border-slate-200 hover:border-indigo-300';
+    if (!props.selectable || !page.selected) return 'border-[#E5E7EB] hover:border-[#0F6E56]';
     return props.selectTone === 'red'
-        ? 'border-red-500 ring-2 ring-red-200 bg-red-50/40'
-        : 'border-indigo-600 ring-2 ring-indigo-200 bg-indigo-50/40';
+        ? 'border-red-600 ring-2 ring-red-200 bg-red-50/40'
+        : 'border-[#0F6E56] ring-2 ring-[#0F6E56]/25 bg-[#0F6E56]/5';
 }
 </script>
 
@@ -54,32 +54,32 @@ function cardBorderClass(page) {
             @dragover.prevent
             @drop.prevent="onDrop(idx)"
             @click="selectable ? $emit('toggle-select', idx) : null"
-            class="group relative flex flex-col overflow-hidden rounded-2xl border bg-white p-2.5 shadow-2xs transition"
+            class="group relative flex flex-col overflow-hidden rounded-lg border bg-white p-2.5 transition-colors"
             :class="[
                 cardBorderClass(page),
                 selectable ? 'cursor-pointer' : draggable ? 'cursor-grab active:cursor-grabbing' : '',
             ]"
         >
             <!-- Top Badge / Grip -->
-            <div class="mb-2 flex items-center justify-between text-xs font-semibold text-slate-500">
+            <div class="mb-2 flex items-center justify-between text-xs font-semibold text-[#5B6470]">
                 <span class="inline-flex items-center gap-1">
-                    <GripVertical v-if="draggable" class="h-3.5 w-3.5 text-slate-400" />
+                    <GripVertical v-if="draggable" class="h-3.5 w-3.5 text-[#9CA3AF]" />
                     Page {{ page.pageNumber }}
                 </span>
 
                 <span
                     v-if="selectable && page.selected"
                     class="inline-flex h-5 w-5 items-center justify-center rounded-full text-white"
-                    :class="selectTone === 'red' ? 'bg-red-600' : 'bg-indigo-600'"
+                    :class="selectTone === 'red' ? 'bg-red-600' : 'bg-[#0F6E56]'"
                 >
                     <Trash2 v-if="selectTone === 'red'" class="h-3 w-3" />
                     <Check v-else class="h-3 w-3" />
                 </span>
-                <span v-else-if="badgeLabel" class="text-[11px] text-slate-400">{{ badgeLabel }}</span>
+                <span v-else-if="badgeLabel" class="text-[11px] text-[#5B6470]">{{ badgeLabel }}</span>
             </div>
 
             <!-- Thumbnail Canvas Image -->
-            <div class="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-xl bg-slate-100">
+            <div class="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-md border border-[#F3F4F6] bg-[#F8F9FA]">
                 <img
                     :src="page.dataUrl"
                     :alt="`Page ${page.pageNumber}`"
@@ -89,9 +89,9 @@ function cardBorderClass(page) {
 
                 <div
                     v-if="selectable && page.selected && selectTone === 'red'"
-                    class="absolute inset-0 flex items-center justify-center bg-red-600/20 backdrop-blur-[1px]"
+                    class="absolute inset-0 flex items-center justify-center bg-red-600/20"
                 >
-                    <span class="rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-bold text-white shadow">
+                    <span class="rounded-md bg-red-700 px-2.5 py-1 text-[11px] font-semibold text-white">
                         Marked for Removal
                     </span>
                 </div>
@@ -103,8 +103,9 @@ function cardBorderClass(page) {
                     v-if="allowRotate"
                     type="button"
                     @click="$emit('rotate-page', idx, -90)"
-                    class="rounded-lg border border-slate-200 p-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                    class="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md border border-[#E5E7EB] text-[#1A1D21] transition-colors hover:bg-[#F8F9FA]"
                     title="Rotate Left 90°"
+                    aria-label="Rotate Left 90 degrees"
                 >
                     <RotateCcw class="h-3.5 w-3.5" />
                 </button>
@@ -112,8 +113,9 @@ function cardBorderClass(page) {
                     v-if="allowRotate"
                     type="button"
                     @click="$emit('rotate-page', idx, 90)"
-                    class="rounded-lg border border-slate-200 p-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                    class="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md border border-[#E5E7EB] text-[#1A1D21] transition-colors hover:bg-[#F8F9FA]"
                     title="Rotate Right 90°"
+                    aria-label="Rotate Right 90 degrees"
                 >
                     <RotateCw class="h-3.5 w-3.5" />
                 </button>
@@ -121,8 +123,9 @@ function cardBorderClass(page) {
                     v-if="allowDelete"
                     type="button"
                     @click="$emit('delete-page', idx)"
-                    class="rounded-lg border border-slate-200 p-1.5 text-slate-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                    class="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md border border-[#E5E7EB] text-[#5B6470] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
                     title="Remove Page"
+                    aria-label="Remove Page"
                 >
                     <Trash2 class="h-3.5 w-3.5" />
                 </button>

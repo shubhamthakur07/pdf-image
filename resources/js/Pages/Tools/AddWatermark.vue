@@ -108,9 +108,9 @@ function resetTool() {
                 />
 
                 <!-- Live Watermark Preview Card -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-6">
-                    <p class="text-xs font-bold tracking-wide text-slate-500 uppercase">Watermark Style Preview</p>
-                    <div class="relative mx-auto mt-4 flex h-64 w-48 items-center justify-center overflow-hidden rounded-xl border border-slate-300 bg-white shadow-inner">
+                <div class="rounded-lg border border-[#E5E7EB] bg-white p-6">
+                    <p class="text-xs font-semibold tracking-wide text-[#5B6470] uppercase">Watermark Style Preview</p>
+                    <div class="relative mx-auto mt-4 flex h-64 w-48 items-center justify-center overflow-hidden rounded-md border border-[#D1D5DB] bg-white">
                         <div class="space-y-2.5 p-4 w-full opacity-20">
                             <div class="h-2 w-full rounded bg-slate-400"></div>
                             <div class="h-2 w-5/6 rounded bg-slate-400"></div>
@@ -147,16 +147,16 @@ function resetTool() {
                     <button
                         type="button"
                         @click="mode = 'text'"
-                        class="rounded-xl border py-2 text-xs font-bold transition"
-                        :class="mode === 'text' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'"
+                        class="min-h-[38px] rounded-md border py-2 text-xs font-semibold transition-colors"
+                        :class="mode === 'text' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470]'"
                     >
                         Text Watermark
                     </button>
                     <button
                         type="button"
                         @click="mode = 'image'"
-                        class="rounded-xl border py-2 text-xs font-bold transition"
-                        :class="mode === 'image' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'"
+                        class="min-h-[38px] rounded-md border py-2 text-xs font-semibold transition-colors"
+                        :class="mode === 'image' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470]'"
                     >
                         Image / Logo
                     </button>
@@ -164,45 +164,45 @@ function resetTool() {
 
                 <div v-if="mode === 'text'" class="space-y-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700">Watermark Text</label>
-                        <input v-model="text" type="text" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                        <label class="block text-xs font-semibold text-[#1A1D21]">Watermark Text</label>
+                        <input v-model="text" type="text" class="mt-1 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none" />
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700">Size ({{ fontSize }}pt)</label>
-                            <input v-model.number="fontSize" type="range" min="16" max="96" class="mt-2 w-full" />
+                            <label class="block text-xs font-semibold text-[#1A1D21]">Size ({{ fontSize }}pt)</label>
+                            <input v-model.number="fontSize" type="range" min="16" max="96" class="mt-2 w-full accent-[#0F6E56]" />
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-700">Color</label>
-                            <input v-model="color" type="color" class="mt-1 h-8 w-full rounded border border-slate-200" />
+                            <label class="block text-xs font-semibold text-[#1A1D21]">Color</label>
+                            <input v-model="color" type="color" class="mt-1 h-8 w-full rounded-md border border-[#D1D5DB]" />
                         </div>
                     </div>
                 </div>
 
                 <div v-else class="space-y-3">
-                    <label class="block cursor-pointer rounded-xl border-2 border-dashed border-slate-300 p-3 text-center text-xs font-semibold text-slate-600 hover:border-indigo-400">
+                    <label class="block cursor-pointer rounded-md border border-dashed border-[#CBD5E1] bg-[#F8F9FA] p-3 text-center text-xs font-semibold text-[#1A1D21] hover:border-[#0F6E56]">
                         {{ imageDataUrl ? 'Change Watermark Image' : 'Upload PNG / JPG Logo' }}
                         <input type="file" accept="image/png,image/jpeg" class="hidden" @change="onWatermarkImage" />
                     </label>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700">Image Scale ({{ Math.round(imageScale * 100) }}%)</label>
-                        <input v-model.number="imageScale" type="range" min="0.1" max="0.8" step="0.05" class="mt-1 w-full" />
+                        <label class="block text-xs font-semibold text-[#1A1D21]">Image Scale ({{ Math.round(imageScale * 100) }}%)</label>
+                        <input v-model.number="imageScale" type="range" min="0.1" max="0.8" step="0.05" class="mt-1 w-full accent-[#0F6E56]" />
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Opacity ({{ Math.round(opacity * 100) }}%)</label>
-                    <input v-model.number="opacity" type="range" min="0.05" max="0.95" step="0.05" class="mt-1 w-full" />
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Opacity ({{ Math.round(opacity * 100) }}%)</label>
+                    <input v-model.number="opacity" type="range" min="0.05" max="0.95" step="0.05" class="mt-1 w-full accent-[#0F6E56]" />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Rotation ({{ rotation }}°)</label>
-                    <input v-model.number="rotation" type="range" min="-90" max="90" step="5" class="mt-1 w-full" />
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Rotation ({{ rotation }}°)</label>
+                    <input v-model.number="rotation" type="range" min="-90" max="90" step="5" class="mt-1 w-full accent-[#0F6E56]" />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Layout</label>
-                    <select v-model="layout" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Layout</label>
+                    <select v-model="layout" class="mt-1 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none">
                         <option value="center">Centered</option>
                         <option value="tiled">Tiled Pattern</option>
                         <option value="top-left">Top Left</option>

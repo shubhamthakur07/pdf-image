@@ -210,21 +210,21 @@ async function resetTool() {
                 @files-selected="onFilesSelected"
             />
             <div v-else class="space-y-3">
-                <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs">
+                <div class="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs">
                     <div class="flex items-center gap-2">
-                        <button type="button" :disabled="currentPage <= 1" @click="changePage(-1)" class="rounded-lg border p-1 disabled:opacity-40">
+                        <button type="button" :disabled="currentPage <= 1" @click="changePage(-1)" class="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md border border-[#E5E7EB] disabled:opacity-40">
                             <ChevronLeft class="h-4 w-4" />
                         </button>
-                        <span class="font-semibold">Page {{ currentPage }} / {{ totalPages }}</span>
-                        <button type="button" :disabled="currentPage >= totalPages" @click="changePage(1)" class="rounded-lg border p-1 disabled:opacity-40">
+                        <span class="font-semibold text-[#1A1D21]">Page {{ currentPage }} / {{ totalPages }}</span>
+                        <button type="button" :disabled="currentPage >= totalPages" @click="changePage(1)" class="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md border border-[#E5E7EB] disabled:opacity-40">
                             <ChevronRight class="h-4 w-4" />
                         </button>
                     </div>
-                    <button type="button" @click="resetTool" class="font-semibold text-rose-600 hover:underline">Change File</button>
+                    <button type="button" @click="resetTool" class="font-semibold text-[#0F6E56] hover:underline">Change File</button>
                 </div>
 
-                <div class="flex justify-center overflow-auto rounded-2xl border border-slate-200 bg-slate-200/70 p-4">
-                    <div ref="stageRef" class="relative inline-block select-none bg-white shadow-xl" @click="selectedId = null">
+                <div class="flex justify-center overflow-auto rounded-lg border border-[#E5E7EB] bg-[#F3F4F6] p-4">
+                    <div ref="stageRef" class="relative inline-block select-none border border-[#D1D5DB] bg-white shadow-sm" @click="selectedId = null">
                         <canvas ref="pageCanvasRef" class="block"></canvas>
 
                         <div
@@ -232,7 +232,7 @@ async function resetTool() {
                             :key="item.id"
                             @pointerdown="startDrag($event, item, 'move')"
                             class="absolute touch-none cursor-move"
-                            :class="selectedId === item.id ? 'ring-2 ring-indigo-600' : 'hover:ring-1 hover:ring-indigo-400'"
+                            :class="selectedId === item.id ? 'ring-2 ring-[#0F6E56]' : 'hover:ring-1 hover:ring-[#0F6E56]/60'"
                             :style="{
                                 left: `${item.xRatio * 100}%`,
                                 top: `${item.yRatio * 100}%`,
@@ -285,7 +285,7 @@ async function resetTool() {
                                 </button>
                                 <div
                                     @pointerdown.stop="startDrag($event, item, 'resize')"
-                                    class="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white bg-indigo-600 shadow"
+                                    class="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white bg-[#0F6E56] shadow"
                                 ></div>
                             </template>
                         </div>
@@ -296,57 +296,57 @@ async function resetTool() {
 
         <template #sidebar>
             <div>
-                <h2 class="text-sm font-bold text-slate-900">Annotation Tools</h2>
+                <h2 class="font-sans text-sm font-bold text-[#1A1D21]">Annotation Tools</h2>
                 <div class="mt-3 grid grid-cols-3 gap-2">
-                    <button type="button" :disabled="!pdfBytes" @click="addAnnotation('text')" class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 p-2.5 text-[11px] font-semibold hover:bg-slate-50 disabled:opacity-40">
-                        <Type class="h-4 w-4 text-indigo-600" />
+                    <button type="button" :disabled="!pdfBytes" @click="addAnnotation('text')" class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] p-2 text-[11px] font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40">
+                        <Type class="h-4 w-4 text-[#0F6E56]" />
                         Text
                     </button>
-                    <button type="button" :disabled="!pdfBytes" @click="addAnnotation('highlight')" class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 p-2.5 text-[11px] font-semibold hover:bg-slate-50 disabled:opacity-40">
-                        <Highlighter class="h-4 w-4 text-amber-500" />
+                    <button type="button" :disabled="!pdfBytes" @click="addAnnotation('highlight')" class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] p-2 text-[11px] font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40">
+                        <Highlighter class="h-4 w-4 text-[#0F6E56]" />
                         Highlight
                     </button>
-                    <button type="button" :disabled="!pdfBytes" @click="addAnnotation('rect')" class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 p-2.5 text-[11px] font-semibold hover:bg-slate-50 disabled:opacity-40">
-                        <Square class="h-4 w-4 text-rose-600" />
+                    <button type="button" :disabled="!pdfBytes" @click="addAnnotation('rect')" class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] p-2 text-[11px] font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40">
+                        <Square class="h-4 w-4 text-[#0F6E56]" />
                         Rectangle
                     </button>
-                    <button type="button" :disabled="!pdfBytes" @click="addAnnotation('circle')" class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 p-2.5 text-[11px] font-semibold hover:bg-slate-50 disabled:opacity-40">
-                        <Circle class="h-4 w-4 text-emerald-600" />
+                    <button type="button" :disabled="!pdfBytes" @click="addAnnotation('circle')" class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] p-2 text-[11px] font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40">
+                        <Circle class="h-4 w-4 text-[#0F6E56]" />
                         Circle
                     </button>
-                    <button type="button" :disabled="!pdfBytes" @click="addAnnotation('line')" class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 p-2.5 text-[11px] font-semibold hover:bg-slate-50 disabled:opacity-40">
-                        <Minus class="h-4 w-4 text-slate-700" />
+                    <button type="button" :disabled="!pdfBytes" @click="addAnnotation('line')" class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] p-2 text-[11px] font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40">
+                        <Minus class="h-4 w-4 text-[#0F6E56]" />
                         Line
                     </button>
-                    <label class="flex cursor-pointer flex-col items-center gap-1 rounded-xl border border-slate-200 p-2.5 text-[11px] font-semibold hover:bg-slate-50" :class="!pdfBytes ? 'pointer-events-none opacity-40' : ''">
-                        <ImagePlus class="h-4 w-4 text-sky-600" />
+                    <label class="flex min-h-[54px] cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] p-2 text-[11px] font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56]" :class="!pdfBytes ? 'pointer-events-none opacity-40' : ''">
+                        <ImagePlus class="h-4 w-4 text-[#0F6E56]" />
                         Image
                         <input type="file" accept="image/png,image/jpeg" class="hidden" @change="onImagePick" />
                     </label>
                 </div>
             </div>
 
-            <div class="border-t border-slate-100 pt-3">
-                <label class="block text-xs font-semibold text-slate-600">Default Color</label>
+            <div class="border-t border-[#E5E7EB] pt-3">
+                <label class="block text-xs font-semibold text-[#5B6470]">Default Color</label>
                 <div class="mt-2 flex items-center gap-2">
-                    <input v-model="activeColor" type="color" class="h-8 w-10 cursor-pointer rounded border border-slate-200" />
-                    <span class="font-mono text-xs text-slate-500">{{ activeColor }}</span>
+                    <input v-model="activeColor" type="color" class="h-8 w-10 cursor-pointer rounded-md border border-[#D1D5DB]" />
+                    <span class="font-mono text-xs text-[#5B6470]">{{ activeColor }}</span>
                 </div>
             </div>
 
-            <div v-if="selectedItem" class="space-y-3 border-t border-slate-100 pt-3">
-                <p class="text-xs font-bold text-slate-500 uppercase">Selected Item</p>
+            <div v-if="selectedItem" class="space-y-3 border-t border-[#E5E7EB] pt-3">
+                <p class="text-xs font-semibold text-[#5B6470] uppercase">Selected Item</p>
                 <div v-if="selectedItem.type === 'text'" class="space-y-2">
-                    <input v-model="selectedItem.text" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                    <input v-model="selectedItem.text" type="text" class="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none" />
                     <div class="flex items-center gap-2">
-                        <span class="text-xs text-slate-600">Size</span>
-                        <input v-model.number="selectedItem.fontSize" type="range" min="10" max="48" class="flex-1" />
+                        <span class="text-xs text-[#5B6470]">Size</span>
+                        <input v-model.number="selectedItem.fontSize" type="range" min="10" max="48" class="flex-1 accent-[#0F6E56]" />
                         <span class="text-xs font-bold">{{ selectedItem.fontSize }}</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="text-xs text-slate-600">Color</span>
-                    <input v-model="selectedItem.color" type="color" class="h-7 w-9 rounded border" />
+                    <span class="text-xs text-[#5B6470]">Color</span>
+                    <input v-model="selectedItem.color" type="color" class="h-7 w-9 rounded-md border border-[#D1D5DB]" />
                 </div>
             </div>
         </template>

@@ -22,11 +22,11 @@
             <script inertia="json-ld-{{ $idx }}" type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
         @endforeach
 
-        <!-- UI & Cursive Signature Fonts -->
+        <!-- Editorial Fonts & Cursive Signature Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Merriweather:wght@400;700&family=Pacifico&family=Playfair+Display:wght@600;700&family=Sacramento&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=JetBrains+Mono:wght@400;600&family=Pacifico&family=Sacramento&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
             rel="stylesheet"
         />
 
@@ -41,7 +41,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @inertiaHead
     </head>
-    <body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+    <body class="min-h-screen bg-[#F8F9FA] font-sans text-base text-[#1A1D21] antialiased selection:bg-[#0F6E56]/15 selection:text-[#0F6E56]">
         @inertia
     </body>
 </html>

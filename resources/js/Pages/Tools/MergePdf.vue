@@ -189,26 +189,26 @@ function resetTool() {
                         @dragstart="dragFileIdx = idx"
                         @dragover.prevent
                         @drop.prevent="onFileDrop(idx)"
-                        class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs cursor-grab active:cursor-grabbing hover:border-indigo-300"
+                        class="flex items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-white p-3.5 cursor-grab active:cursor-grabbing hover:border-[#0F6E56]"
                     >
                         <div class="flex min-w-0 items-center gap-3">
-                            <GripVertical class="h-4 w-4 shrink-0 text-slate-400" />
-                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-700">
+                            <GripVertical class="h-4 w-4 shrink-0 text-[#9CA3AF]" />
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] bg-[#F8F9FA] text-xs font-bold text-[#0F6E56]">
                                 {{ idx + 1 }}
                             </span>
                             <div class="min-w-0">
-                                <p class="truncate text-sm font-semibold text-slate-900">{{ item.file.name }}</p>
-                                <p class="text-xs text-slate-500">{{ item.pageCount }} pages · {{ formatBytes(item.file.size) }}</p>
+                                <p class="truncate text-sm font-semibold text-[#1A1D21]">{{ item.file.name }}</p>
+                                <p class="text-xs text-[#5B6470]">{{ item.pageCount }} pages · {{ formatBytes(item.file.size) }}</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-1">
-                            <button type="button" @click="moveFile(idx, -1)" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100" title="Move Up">
+                            <button type="button" @click="moveFile(idx, -1)" class="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md text-[#5B6470] hover:bg-[#F3F4F6]" title="Move Up">
                                 <ArrowUp class="h-4 w-4" />
                             </button>
-                            <button type="button" @click="moveFile(idx, 1)" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100" title="Move Down">
+                            <button type="button" @click="moveFile(idx, 1)" class="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md text-[#5B6470] hover:bg-[#F3F4F6]" title="Move Down">
                                 <ArrowDown class="h-4 w-4" />
                             </button>
-                            <button type="button" @click="removeFile(idx)" class="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600" title="Remove">
+                            <button type="button" @click="removeFile(idx)" class="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md text-[#5B6470] hover:bg-red-50 hover:text-red-700" title="Remove">
                                 <Trash2 class="h-4 w-4" />
                             </button>
                         </div>
@@ -217,7 +217,7 @@ function resetTool() {
 
                 <!-- Individual Page Reorder Grid -->
                 <div v-if="fileItems.length > 0 && mode === 'pages'">
-                    <p v-if="loadingPages" class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+                    <p v-if="loadingPages" class="rounded-lg border border-[#E5E7EB] bg-white p-8 text-center text-sm text-[#5B6470]">
                         Rendering page thumbnails...
                     </p>
                     <PdfThumbnailGrid
@@ -236,13 +236,13 @@ function resetTool() {
 
         <template #sidebar>
             <div>
-                <h2 class="text-sm font-bold text-slate-900">Merge Mode</h2>
+                <h2 class="font-sans text-sm font-bold text-[#1A1D21]">Merge Mode</h2>
                 <div class="mt-3 grid grid-cols-2 gap-2">
                     <button
                         type="button"
                         @click="switchMode('files')"
-                        class="flex flex-col items-center gap-1.5 rounded-xl border p-3 text-xs font-semibold transition"
-                        :class="mode === 'files' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600 hover:bg-slate-50'"
+                        class="flex min-h-[56px] flex-col items-center justify-center gap-1.5 rounded-md border p-3 text-xs font-semibold transition-colors"
+                        :class="mode === 'files' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470] hover:bg-[#F8F9FA]'"
                     >
                         <Files class="h-4 w-4" />
                         File Order
@@ -250,26 +250,26 @@ function resetTool() {
                     <button
                         type="button"
                         @click="switchMode('pages')"
-                        class="flex flex-col items-center gap-1.5 rounded-xl border p-3 text-xs font-semibold transition"
-                        :class="mode === 'pages' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600 hover:bg-slate-50'"
+                        class="flex min-h-[56px] flex-col items-center justify-center gap-1.5 rounded-md border p-3 text-xs font-semibold transition-colors"
+                        :class="mode === 'pages' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470] hover:bg-[#F8F9FA]'"
                     >
                         <Layers class="h-4 w-4" />
                         Page Order
                     </button>
                 </div>
-                <p class="mt-3 text-xs leading-relaxed text-slate-500">
+                <p class="mt-3 text-xs leading-relaxed text-[#5B6470]">
                     {{ mode === 'files' ? 'Drag and drop files to combine them cleanly in sequence.' : 'Drag individual pages across files, rotate, or delete unwanted pages before merging.' }}
                 </p>
             </div>
 
-            <div class="border-t border-slate-100 pt-3 text-xs text-slate-600 space-y-1">
+            <div class="space-y-1 border-t border-[#E5E7EB] pt-3 text-xs text-[#5B6470]">
                 <div class="flex justify-between">
                     <span>Files loaded:</span>
-                    <span class="font-bold">{{ fileItems.length }}</span>
+                    <span class="font-bold text-[#1A1D21]">{{ fileItems.length }}</span>
                 </div>
                 <div class="flex justify-between">
                     <span>Total pages:</span>
-                    <span class="font-bold">
+                    <span class="font-bold text-[#1A1D21]">
                         {{ mode === 'pages' ? pageSpecs.length : fileItems.reduce((acc, f) => acc + f.pageCount, 0) }}
                     </span>
                 </div>

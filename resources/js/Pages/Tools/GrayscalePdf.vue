@@ -89,16 +89,16 @@ function resetTool() {
         <template #sidebar>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Output Crispness ({{ scale }}x)</label>
-                    <select v-model.number="scale" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Output Crispness ({{ scale }}x)</label>
+                    <select v-model.number="scale" class="mt-1.5 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none">
                         <option :value="1.2">Standard (1.2x · Smaller file)</option>
                         <option :value="1.6">High Print Quality (1.6x)</option>
                         <option :value="2.2">Ultra Sharp (2.2x)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Contrast Boost ({{ contrast.toFixed(2) }})</label>
-                    <input v-model.number="contrast" type="range" min="0.9" max="1.4" step="0.05" class="mt-1.5 w-full" />
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Contrast Boost ({{ contrast.toFixed(2) }})</label>
+                    <input v-model.number="contrast" type="range" min="0.9" max="1.4" step="0.05" class="mt-1.5 w-full accent-[#0F6E56]" />
                 </div>
             </div>
         </template>

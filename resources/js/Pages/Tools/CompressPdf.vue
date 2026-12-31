@@ -102,18 +102,18 @@ function resetTool() {
 
         <template #sidebar>
             <div>
-                <h2 class="text-sm font-bold text-slate-900">Compression Level</h2>
+                <h2 class="font-sans text-sm font-bold text-[#1A1D21]">Compression Level</h2>
                 <div class="mt-3 space-y-2">
                     <label
                         v-for="p in presets"
                         :key="p.id"
-                        class="flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-xs transition"
-                        :class="preset === p.id ? 'border-emerald-600 bg-emerald-50/70' : 'border-slate-200 hover:border-slate-300'"
+                        class="flex cursor-pointer items-start gap-2.5 rounded-md border p-3 text-xs transition-colors"
+                        :class="preset === p.id ? 'border-[#0F6E56] bg-[#0F6E56]/5' : 'border-[#E5E7EB] hover:border-[#D1D5DB]'"
                     >
-                        <input v-model="preset" type="radio" :value="p.id" class="mt-0.5 text-emerald-600" />
+                        <input v-model="preset" type="radio" :value="p.id" class="mt-0.5 accent-[#0F6E56]" />
                         <div>
-                            <p class="font-bold text-slate-900">{{ p.name }}</p>
-                            <p class="mt-0.5 text-slate-500">{{ p.desc }}</p>
+                            <p class="font-semibold text-[#1A1D21]">{{ p.name }}</p>
+                            <p class="mt-0.5 text-[#5B6470]">{{ p.desc }}</p>
                         </div>
                     </label>
                 </div>

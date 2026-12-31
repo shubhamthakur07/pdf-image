@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { Head, Link, usePage } from '@inertiajs/vue3';
-import { BookOpen, Clock, ArrowRight, Search, ShieldCheck, PenTool } from 'lucide-vue-next';
+import { Clock, ArrowRight, Search, PenTool } from 'lucide-vue-next';
 import AppLayout from '@/Layouts/AppLayout.vue';
 
 const props = defineProps({
@@ -40,17 +40,16 @@ const filteredGuides = computed(() => {
     </Head>
 
     <AppLayout>
-        <section class="border-b border-slate-200/80 bg-white bg-grid-slate">
-            <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-                <div class="mx-auto max-w-3xl text-center">
-                    <div class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700">
-                        <BookOpen class="h-4 w-4" />
-                        <span>US &amp; UK Document Guides · Practical PDF &amp; E-Sign Tutorials</span>
-                    </div>
-                    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        <section class="border-b border-[#E5E7EB] bg-white">
+            <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+                <div class="max-w-3xl">
+                    <p class="text-xs font-semibold tracking-wider text-[#0F6E56] uppercase">
+                        US &amp; UK Document Guides · Practical PDF &amp; E-Sign Tutorials
+                    </p>
+                    <h1 class="mt-2.5 font-serif text-3xl font-bold tracking-tight text-[#1A1D21] sm:text-4xl">
                         PDF, Security &amp; E-Signature Guides
                     </h1>
-                    <p class="mt-3 text-base text-slate-600 sm:text-lg">
+                    <p class="mt-3 text-[17px] leading-relaxed text-[#5B6470]">
                         Clear, step-by-step walkthroughs covering free online PDF signing, ESIGN Act &amp; UK eIDAS compliance, image signatures, document security, and lossless compression.
                     </p>
                 </div>
@@ -58,18 +57,18 @@ const filteredGuides = computed(() => {
         </section>
 
         <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-            <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-                <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-col justify-between gap-4 border-b border-[#E5E7EB] pb-5 md:flex-row md:items-center">
+                <div class="flex flex-wrap items-center gap-1.5">
                     <button
                         v-for="cat in categories"
                         :key="cat"
                         type="button"
                         @click="selectedCategory = cat"
-                        class="rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm"
+                        class="min-h-[40px] rounded-md px-3.5 py-1.5 text-sm font-semibold transition-colors"
                         :class="
                             selectedCategory === cat
-                                ? 'bg-slate-900 text-white shadow-xs'
-                                : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100 hover:text-slate-900'
+                                ? 'bg-[#0F6E56] text-white'
+                                : 'border border-[#E5E7EB] bg-white text-[#5B6470] hover:border-[#D1D5DB] hover:text-[#1A1D21]'
                         "
                     >
                         {{ cat }}
@@ -77,45 +76,48 @@ const filteredGuides = computed(() => {
                 </div>
 
                 <div class="relative w-full md:w-72">
-                    <Search class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B6470]" />
                     <input
                         v-model="searchQuery"
                         type="search"
                         placeholder="Search guides (e.g. ESIGN, JPG, compress)..."
-                        class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none"
+                        class="min-h-[42px] w-full rounded-md border border-[#D1D5DB] bg-white py-2 pl-9 pr-3 text-sm text-[#1A1D21] placeholder:text-[#5B6470] focus:border-[#0F6E56] focus:outline-none"
                     />
                 </div>
             </div>
 
-            <div v-if="filteredGuides.length > 0" class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div
+                v-if="filteredGuides.length > 0"
+                class="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#E5E7EB] md:grid-cols-2 lg:grid-cols-3"
+            >
                 <Link
                     v-for="guide in filteredGuides"
                     :key="guide.slug"
                     :href="guide.path"
-                    class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
+                    class="group flex flex-col justify-between bg-white p-6 transition-colors hover:bg-[#FAFBFB]"
                 >
                     <div>
                         <div class="flex items-center justify-between gap-3">
-                            <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200/80">
+                            <span class="text-xs font-semibold tracking-wider text-[#0F6E56] uppercase">
                                 {{ guide.category }}
                             </span>
-                            <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                            <span class="inline-flex items-center gap-1 text-xs font-medium text-[#5B6470]">
                                 <Clock class="h-3.5 w-3.5" />
                                 {{ guide.reading_time }}
                             </span>
                         </div>
 
-                        <h2 class="mt-4 text-lg font-bold leading-snug text-slate-900 group-hover:text-indigo-600">
+                        <h2 class="mt-3 font-serif text-xl font-semibold leading-snug text-[#1A1D21] group-hover:text-[#0F6E56]">
                             {{ guide.title }}
                         </h2>
-                        <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                        <p class="mt-2.5 text-[15px] leading-relaxed text-[#5B6470]">
                             {{ guide.summary }}
                         </p>
                     </div>
 
-                    <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-semibold text-slate-500 group-hover:text-indigo-600">
+                    <div class="mt-6 flex items-center justify-between border-t border-[#F3F4F6] pt-4 text-xs font-medium text-[#5B6470] group-hover:text-[#0F6E56]">
                         <span>Updated {{ guide.updated_at }}</span>
-                        <span class="inline-flex items-center gap-1">
+                        <span class="inline-flex items-center gap-1 font-semibold">
                             Read guide
                             <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                         </span>
@@ -123,41 +125,40 @@ const filteredGuides = computed(() => {
                 </Link>
             </div>
 
-            <div v-else class="mt-10 rounded-2xl border border-slate-200 bg-white p-10 text-center">
-                <p class="text-base font-semibold text-slate-900">No guides matched "{{ searchQuery }}"</p>
-                <p class="mt-1 text-sm text-slate-500">Reset filters to browse all PDF and e-signature articles.</p>
+            <div v-else class="mt-8 rounded-lg border border-[#E5E7EB] bg-white p-10 text-center">
+                <p class="font-serif text-lg font-semibold text-[#1A1D21]">No guides matched "{{ searchQuery }}"</p>
+                <p class="mt-1 text-sm text-[#5B6470]">Reset filters to browse all PDF and e-signature articles.</p>
                 <button
                     type="button"
                     @click="searchQuery = ''; selectedCategory = 'All'"
-                    class="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                    class="mt-4 min-h-[40px] rounded-md bg-[#0F6E56] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0B5542]"
                 >
                     Show All Guides
                 </button>
             </div>
 
-            <!-- CTA Banner -->
-            <div class="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 via-white to-rose-50/70 p-8 md:flex-row md:items-center">
+            <!-- Editorial CTA Strip -->
+            <div class="mt-12 flex flex-col items-start justify-between gap-6 rounded-lg border border-[#E5E7EB] bg-white p-6 sm:p-8 md:flex-row md:items-center">
                 <div class="max-w-2xl">
-                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
-                        <ShieldCheck class="h-4 w-4" />
-                        <span>100% Client-Side Browser Tools</span>
-                    </div>
-                    <h2 class="mt-2 text-2xl font-extrabold text-slate-900">Put these workflows into practice right away</h2>
-                    <p class="mt-1.5 text-sm text-slate-600">
+                    <p class="text-xs font-semibold tracking-wider text-[#0F6E56] uppercase">
+                        Client-Side Browser Tools
+                    </p>
+                    <h2 class="mt-1.5 font-serif text-2xl font-bold text-[#1A1D21]">Put these workflows into practice right away</h2>
+                    <p class="mt-1.5 text-[15px] leading-relaxed text-[#5B6470]">
                         Sign contracts, merge multi-page packets, compress oversized scans, or add password protection without uploading your documents to a remote server.
                     </p>
                 </div>
                 <div class="flex shrink-0 flex-wrap gap-3">
                     <Link
                         href="/sign-pdf"
-                        class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700"
+                        class="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0F6E56] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0B5542]"
                     >
                         <PenTool class="h-4 w-4" />
                         Sign a PDF Free
                     </Link>
                     <Link
                         href="/#all-tools"
-                        class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                        class="inline-flex min-h-[44px] items-center rounded-md border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-semibold text-[#1A1D21] transition-colors hover:border-[#1A1D21] hover:bg-[#F8F9FA]"
                     >
                         Browse All Tools
                     </Link>

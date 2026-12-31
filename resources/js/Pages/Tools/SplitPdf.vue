@@ -150,15 +150,15 @@ function resetTool() {
             />
 
             <div v-else class="space-y-4">
-                <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs">
-                    <span class="font-semibold text-slate-800">{{ file?.name }} ({{ pages.length }} pages)</span>
-                    <button type="button" @click="resetTool" class="font-semibold text-rose-600 hover:underline">Change File</button>
+                <div class="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs">
+                    <span class="font-semibold text-[#1A1D21]">{{ file?.name }} ({{ pages.length }} pages)</span>
+                    <button type="button" @click="resetTool" class="font-semibold text-[#0F6E56] hover:underline">Change File</button>
                 </div>
 
                 <PdfThumbnailGrid
                     :pages="pages"
                     :selectable="splitMode === 'extract'"
-                    select-tone="indigo"
+                    select-tone="accent"
                     @toggle-select="toggleSelect"
                 />
             </div>
@@ -166,45 +166,45 @@ function resetTool() {
 
         <template #sidebar>
             <div>
-                <h2 class="text-sm font-bold text-slate-900">Split Options</h2>
+                <h2 class="font-sans text-sm font-bold text-[#1A1D21]">Split Options</h2>
                 <div class="mt-3 space-y-2">
-                    <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-xs transition" :class="splitMode === 'ranges' ? 'border-indigo-600 bg-indigo-50/60' : 'border-slate-200'">
-                        <input v-model="splitMode" type="radio" value="ranges" class="mt-0.5 text-indigo-600" />
+                    <label class="flex cursor-pointer items-start gap-2.5 rounded-md border p-3 text-xs transition-colors" :class="splitMode === 'ranges' ? 'border-[#0F6E56] bg-[#0F6E56]/5' : 'border-[#E5E7EB]'">
+                        <input v-model="splitMode" type="radio" value="ranges" class="mt-0.5 accent-[#0F6E56]" />
                         <div>
-                            <p class="font-bold text-slate-900">Split by Page Ranges</p>
-                            <p class="text-slate-500">Each range becomes its own PDF in a ZIP.</p>
+                            <p class="font-semibold text-[#1A1D21]">Split by Page Ranges</p>
+                            <p class="text-[#5B6470]">Each range becomes its own PDF in a ZIP.</p>
                         </div>
                     </label>
-                    <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-xs transition" :class="splitMode === 'extract' ? 'border-indigo-600 bg-indigo-50/60' : 'border-slate-200'">
-                        <input v-model="splitMode" type="radio" value="extract" class="mt-0.5 text-indigo-600" />
+                    <label class="flex cursor-pointer items-start gap-2.5 rounded-md border p-3 text-xs transition-colors" :class="splitMode === 'extract' ? 'border-[#0F6E56] bg-[#0F6E56]/5' : 'border-[#E5E7EB]'">
+                        <input v-model="splitMode" type="radio" value="extract" class="mt-0.5 accent-[#0F6E56]" />
                         <div>
-                            <p class="font-bold text-slate-900">Extract Selected Pages</p>
-                            <p class="text-slate-500">Click page thumbnails to combine into one PDF.</p>
+                            <p class="font-semibold text-[#1A1D21]">Extract Selected Pages</p>
+                            <p class="text-[#5B6470]">Click page thumbnails to combine into one PDF.</p>
                         </div>
                     </label>
-                    <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-xs transition" :class="splitMode === 'burst' ? 'border-indigo-600 bg-indigo-50/60' : 'border-slate-200'">
-                        <input v-model="splitMode" type="radio" value="burst" class="mt-0.5 text-indigo-600" />
+                    <label class="flex cursor-pointer items-start gap-2.5 rounded-md border p-3 text-xs transition-colors" :class="splitMode === 'burst' ? 'border-[#0F6E56] bg-[#0F6E56]/5' : 'border-[#E5E7EB]'">
+                        <input v-model="splitMode" type="radio" value="burst" class="mt-0.5 accent-[#0F6E56]" />
                         <div>
-                            <p class="font-bold text-slate-900">Burst Every Page (ZIP)</p>
-                            <p class="text-slate-500">Export every page as an individual PDF file.</p>
+                            <p class="font-semibold text-[#1A1D21]">Burst Every Page (ZIP)</p>
+                            <p class="text-[#5B6470]">Export every page as an individual PDF file.</p>
                         </div>
                     </label>
                 </div>
             </div>
 
-            <div v-if="splitMode === 'ranges'" class="space-y-1.5 border-t border-slate-100 pt-3">
-                <label class="block text-xs font-semibold text-slate-700">Ranges (comma separated)</label>
+            <div v-if="splitMode === 'ranges'" class="space-y-1.5 border-t border-[#E5E7EB] pt-3">
+                <label class="block text-xs font-semibold text-[#1A1D21]">Ranges (comma separated)</label>
                 <input
                     v-model="rangeInput"
                     type="text"
                     placeholder="e.g. 1-3, 4-6, 7"
-                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                    class="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none"
                 />
-                <p class="text-[11px] text-slate-500">Example: <code class="bg-slate-100 px-1 rounded">1-3, 4-6</code> creates 2 PDFs inside a ZIP.</p>
+                <p class="text-[11px] text-[#5B6470]">Example: <code class="rounded bg-[#F3F4F6] px-1 text-[#1A1D21]">1-3, 4-6</code> creates 2 PDFs inside a ZIP.</p>
             </div>
 
-            <div v-else-if="splitMode === 'extract'" class="border-t border-slate-100 pt-3 text-xs text-slate-600">
-                Selected pages: <span class="font-bold text-indigo-700">{{ selectedIndices.length }}</span>
+            <div v-else-if="splitMode === 'extract'" class="border-t border-[#E5E7EB] pt-3 text-xs text-[#5B6470]">
+                Selected pages: <span class="font-bold text-[#0F6E56]">{{ selectedIndices.length }}</span>
             </div>
         </template>
     </ToolWorkspace>

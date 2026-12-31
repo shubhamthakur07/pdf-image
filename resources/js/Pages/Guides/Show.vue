@@ -2,14 +2,9 @@
 import { ref, computed } from 'vue';
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import {
-    Clock,
-    Calendar,
     ChevronRight,
     ChevronDown,
     ArrowRight,
-    ShieldCheck,
-    BookOpen,
-    UserCheck,
 } from 'lucide-vue-next';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import ToolIcon from '@/Components/ToolIcon.vue';
@@ -48,133 +43,118 @@ const openFaq = ref(0);
     <AppLayout>
         <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <!-- Breadcrumbs -->
-            <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500">
-                <Link href="/" class="hover:text-indigo-600">Home</Link>
-                <ChevronRight class="h-3.5 w-3.5 text-slate-400" />
-                <Link href="/guides" class="hover:text-indigo-600">Guides</Link>
-                <ChevronRight class="h-3.5 w-3.5 text-slate-400" />
-                <span class="truncate text-slate-700">{{ guide.title }}</span>
+            <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-[#5B6470]">
+                <Link href="/" class="hover:text-[#0F6E56] hover:underline">Home</Link>
+                <ChevronRight class="h-3.5 w-3.5 text-[#9CA3AF]" />
+                <Link href="/guides" class="hover:text-[#0F6E56] hover:underline">Guides</Link>
+                <ChevronRight class="h-3.5 w-3.5 text-[#9CA3AF]" />
+                <span class="truncate text-[#1A1D21]">{{ guide.title }}</span>
             </nav>
 
             <div class="grid gap-8 lg:grid-cols-12">
-                <!-- Article Main Column -->
+                <!-- Editorial Article Column -->
                 <article class="lg:col-span-8">
-                    <header class="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
-                        <div class="flex flex-wrap items-center gap-3">
-                            <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 ring-1 ring-indigo-200">
+                    <div class="rounded-lg border border-[#E5E7EB] bg-white px-5 py-7 sm:px-10 sm:py-10">
+                        <header class="max-w-3xl border-b border-[#E5E7EB] pb-6">
+                            <p class="text-xs font-semibold tracking-wider text-[#0F6E56] uppercase">
                                 {{ guide.category }}
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                                <Clock class="h-3.5 w-3.5" />
-                                {{ guide.reading_time }}
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                                <Calendar class="h-3.5 w-3.5" />
-                                Updated {{ guide.updated_at }}
-                            </span>
-                        </div>
+                            </p>
 
-                        <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-                            {{ guide.title }}
-                        </h1>
+                            <h1 class="mt-2.5 font-serif text-2xl font-bold tracking-tight text-[#1A1D21] sm:text-4xl sm:leading-[1.16]">
+                                {{ guide.title }}
+                            </h1>
 
-                        <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-                            {{ guide.summary }}
-                        </p>
+                            <p class="mt-4 text-[17px] leading-relaxed text-[#5B6470]">
+                                {{ guide.summary }}
+                            </p>
 
-                        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs text-slate-500">
-                            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                                <UserCheck class="h-4 w-4 text-indigo-600" />
-                                {{ guide.author }}
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
-                                <ShieldCheck class="h-4 w-4" />
-                                Browser-Only Privacy Guides
-                            </span>
-                        </div>
-                    </header>
-
-                    <!-- Article Body -->
-                    <div class="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
-                        <div class="guide-prose" v-html="guide.body_html" />
-                    </div>
-
-                    <!-- FAQ Section -->
-                    <section v-if="guide.faqs && guide.faqs.length > 0" class="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
-                        <h2 class="text-xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
-                        <div class="mt-4 divide-y divide-slate-100">
-                            <div v-for="(faq, idx) in guide.faqs" :key="idx" class="py-3.5 first:pt-0 last:pb-0">
-                                <button
-                                    type="button"
-                                    @click="openFaq = openFaq === idx ? -1 : idx"
-                                    class="flex w-full items-center justify-between gap-3 text-left text-sm font-bold text-slate-900 hover:text-indigo-600 sm:text-base"
-                                >
-                                    <span>{{ faq.q }}</span>
-                                    <ChevronDown
-                                        class="h-4 w-4 shrink-0 text-slate-400 transition-transform"
-                                        :class="{ 'rotate-180': openFaq === idx }"
-                                    />
-                                </button>
-                                <p v-if="openFaq === idx" class="mt-2 text-sm leading-relaxed text-slate-600">
-                                    {{ faq.a }}
-                                </p>
+                            <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#5B6470]">
+                                <span class="font-medium text-[#1A1D21]">{{ guide.author }}</span>
+                                <span aria-hidden="true">·</span>
+                                <span>Updated {{ guide.updated_at }}</span>
+                                <span aria-hidden="true">·</span>
+                                <span>{{ guide.reading_time }}</span>
                             </div>
+                        </header>
+
+                        <!-- Article Body -->
+                        <div class="mt-7 max-w-3xl">
+                            <div class="guide-prose" v-html="guide.body_html" />
                         </div>
-                    </section>
+
+                        <!-- FAQ Section -->
+                        <section v-if="guide.faqs && guide.faqs.length > 0" class="mt-10 max-w-3xl border-t border-[#E5E7EB] pt-8">
+                            <h2 class="font-serif text-2xl font-bold text-[#1A1D21]">Frequently Asked Questions</h2>
+                            <div class="mt-5 divide-y divide-[#E5E7EB]">
+                                <div v-for="(faq, idx) in guide.faqs" :key="idx" class="py-4 first:pt-0 last:pb-0">
+                                    <button
+                                        type="button"
+                                        @click="openFaq = openFaq === idx ? -1 : idx"
+                                        class="flex min-h-[44px] w-full items-center justify-between gap-4 text-left text-base font-semibold text-[#1A1D21] hover:text-[#0F6E56]"
+                                    >
+                                        <span>{{ faq.q }}</span>
+                                        <ChevronDown
+                                            class="h-4 w-4 shrink-0 text-[#5B6470] transition-transform"
+                                            :class="{ 'rotate-180': openFaq === idx }"
+                                        />
+                                    </button>
+                                    <p v-if="openFaq === idx" class="mt-2 text-[16px] leading-relaxed text-[#5B6470]">
+                                        {{ faq.a }}
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
                 </article>
 
                 <!-- Sidebar: Related Tools & More Guides -->
                 <aside class="space-y-6 lg:col-span-4">
                     <div class="sticky top-20 space-y-6">
-                        <div v-if="guide.related_tools && guide.related_tools.length > 0" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-                            <h2 class="text-sm font-extrabold tracking-wide text-slate-900 uppercase">Tools Mentioned in This Guide</h2>
-                            <div class="mt-4 space-y-3">
+                        <div v-if="guide.related_tools && guide.related_tools.length > 0" class="rounded-lg border border-[#E5E7EB] bg-white p-5">
+                            <h2 class="font-sans text-xs font-semibold tracking-wider text-[#1A1D21] uppercase">Tools Mentioned in This Guide</h2>
+                            <div class="mt-4 divide-y divide-[#F3F4F6]">
                                 <Link
                                     v-for="tool in guide.related_tools"
                                     :key="tool.slug"
                                     :href="tool.path"
-                                    class="group flex items-start gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 transition hover:border-indigo-300 hover:bg-indigo-50/60"
+                                    class="group flex items-start gap-3 py-3 first:pt-0 last:pb-0"
                                 >
                                     <ToolIcon :name="tool.icon" :accent="tool.accent" size="sm" />
                                     <div class="min-w-0 flex-1">
-                                        <p class="text-sm font-bold text-slate-900 group-hover:text-indigo-700">{{ tool.name }}</p>
-                                        <p class="mt-0.5 line-clamp-2 text-xs text-slate-600">{{ tool.tagline }}</p>
+                                        <p class="text-sm font-semibold text-[#1A1D21] group-hover:text-[#0F6E56]">{{ tool.name }}</p>
+                                        <p class="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[#5B6470]">{{ tool.tagline }}</p>
                                     </div>
-                                    <ArrowRight class="mt-1 h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-600" />
+                                    <ArrowRight class="mt-1 h-4 w-4 shrink-0 text-[#5B6470] group-hover:text-[#0F6E56]" />
                                 </Link>
                             </div>
                         </div>
 
-                        <div v-if="relatedGuides.length > 0" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-                            <div class="flex items-center justify-between">
-                                <h2 class="text-sm font-extrabold tracking-wide text-slate-900 uppercase">More Guides</h2>
-                                <Link href="/guides" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline">
-                                    <BookOpen class="h-3.5 w-3.5" />
+                        <div v-if="relatedGuides.length > 0" class="rounded-lg border border-[#E5E7EB] bg-white p-5">
+                            <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+                                <h2 class="font-sans text-xs font-semibold tracking-wider text-[#1A1D21] uppercase">More Guides</h2>
+                                <Link href="/guides" class="text-xs font-semibold text-[#0F6E56] hover:underline">
                                     View all
                                 </Link>
                             </div>
-                            <div class="mt-4 divide-y divide-slate-100">
+                            <div class="mt-3 divide-y divide-[#F3F4F6]">
                                 <Link
                                     v-for="item in relatedGuides"
                                     :key="item.slug"
                                     :href="item.path"
-                                    class="block py-3 first:pt-0 last:pb-0 group"
+                                    class="group block py-3 first:pt-0 last:pb-0"
                                 >
-                                    <span class="text-[11px] font-semibold text-indigo-600">{{ item.category }} · {{ item.reading_time }}</span>
-                                    <p class="mt-0.5 text-sm font-bold leading-snug text-slate-900 group-hover:text-indigo-600">
+                                    <span class="text-xs font-medium text-[#5B6470]">{{ item.category }} · {{ item.reading_time }}</span>
+                                    <p class="mt-0.5 text-sm font-semibold leading-snug text-[#1A1D21] group-hover:text-[#0F6E56]">
                                         {{ item.title }}
                                     </p>
                                 </Link>
                             </div>
                         </div>
 
-                        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
-                            <div class="flex items-center gap-2 text-xs font-bold text-emerald-800">
-                                <ShieldCheck class="h-4 w-4 text-emerald-600" />
-                                <span>Zero-Upload Guarantee</span>
-                            </div>
-                            <p class="mt-2 text-xs leading-relaxed text-emerald-900/80">
-                                All core SignVault PDF tools run locally inside your browser—your contracts, images, and signatures stay on your device.
+                        <div class="rounded-lg border border-[#E5E7EB] bg-white p-5">
+                            <p class="text-xs font-semibold tracking-wider text-[#0F6E56] uppercase">Browser-Only Processing</p>
+                            <p class="mt-1.5 text-sm leading-relaxed text-[#5B6470]">
+                                Core SignVault PDF tools run locally inside your browser so your contracts, images, and signatures remain on your device.
                             </p>
                         </div>
                     </div>

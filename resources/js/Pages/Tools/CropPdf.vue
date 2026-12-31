@@ -165,26 +165,26 @@ async function resetTool() {
                 @files-selected="onFilesSelected"
             />
             <div v-else class="space-y-3">
-                <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs">
+                <div class="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs">
                     <div class="flex items-center gap-2">
-                        <button type="button" :disabled="currentPage <= 1" @click="changePage(-1)" class="rounded-lg border p-1 disabled:opacity-40">
+                        <button type="button" :disabled="currentPage <= 1" @click="changePage(-1)" class="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md border border-[#E5E7EB] disabled:opacity-40">
                             <ChevronLeft class="h-4 w-4" />
                         </button>
-                        <span class="font-semibold">Page {{ currentPage }} / {{ totalPages }}</span>
-                        <button type="button" :disabled="currentPage >= totalPages" @click="changePage(1)" class="rounded-lg border p-1 disabled:opacity-40">
+                        <span class="font-semibold text-[#1A1D21]">Page {{ currentPage }} / {{ totalPages }}</span>
+                        <button type="button" :disabled="currentPage >= totalPages" @click="changePage(1)" class="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md border border-[#E5E7EB] disabled:opacity-40">
                             <ChevronRight class="h-4 w-4" />
                         </button>
                     </div>
-                    <button type="button" @click="resetTool" class="font-semibold text-rose-600 hover:underline">Change File</button>
+                    <button type="button" @click="resetTool" class="font-semibold text-[#0F6E56] hover:underline">Change File</button>
                 </div>
 
-                <div class="flex justify-center overflow-auto rounded-2xl border border-slate-200 bg-slate-200/70 p-4">
-                    <div ref="stageRef" class="relative inline-block select-none bg-white shadow-xl">
+                <div class="flex justify-center overflow-auto rounded-lg border border-[#E5E7EB] bg-[#F3F4F6] p-4">
+                    <div ref="stageRef" class="relative inline-block select-none border border-[#D1D5DB] bg-white shadow-sm">
                         <canvas ref="pageCanvasRef" class="block"></canvas>
 
                         <!-- Dimmed outer areas + active crop window -->
                         <div
-                            class="absolute border-2 border-indigo-600 bg-indigo-500/5 shadow-[0_0_0_9999px_rgba(15,23,42,0.35)]"
+                            class="absolute border-2 border-[#0F6E56] bg-[#0F6E56]/5 shadow-[0_0_0_9999px_rgba(26,29,33,0.35)]"
                             :style="{
                                 top: `${topTrim * 100}%`,
                                 right: `${rightTrim * 100}%`,
@@ -194,11 +194,11 @@ async function resetTool() {
                         >
                             <div
                                 @pointerdown="startHandleDrag($event, 'tl')"
-                                class="absolute -left-2 -top-2 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white bg-indigo-600 shadow touch-none"
+                                class="absolute -left-2 -top-2 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white bg-[#0F6E56] shadow touch-none"
                             ></div>
                             <div
                                 @pointerdown="startHandleDrag($event, 'br')"
-                                class="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white bg-indigo-600 shadow touch-none"
+                                class="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white bg-[#0F6E56] shadow touch-none"
                             ></div>
                         </div>
                     </div>
@@ -208,28 +208,28 @@ async function resetTool() {
 
         <template #sidebar>
             <div class="space-y-4">
-                <h2 class="text-sm font-bold text-slate-900">Trim Margins (%)</h2>
+                <h2 class="font-sans text-sm font-bold text-[#1A1D21]">Trim Margins (%)</h2>
                 <div class="grid grid-cols-2 gap-3 text-xs">
                     <div>
-                        <label class="font-semibold text-slate-600">Top ({{ Math.round(topTrim * 100) }}%)</label>
-                        <input v-model.number="topTrim" type="range" min="0" max="0.45" step="0.01" class="mt-1 w-full" />
+                        <label class="font-semibold text-[#5B6470]">Top ({{ Math.round(topTrim * 100) }}%)</label>
+                        <input v-model.number="topTrim" type="range" min="0" max="0.45" step="0.01" class="mt-1 w-full accent-[#0F6E56]" />
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-600">Bottom ({{ Math.round(bottomTrim * 100) }}%)</label>
-                        <input v-model.number="bottomTrim" type="range" min="0" max="0.45" step="0.01" class="mt-1 w-full" />
+                        <label class="font-semibold text-[#5B6470]">Bottom ({{ Math.round(bottomTrim * 100) }}%)</label>
+                        <input v-model.number="bottomTrim" type="range" min="0" max="0.45" step="0.01" class="mt-1 w-full accent-[#0F6E56]" />
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-600">Left ({{ Math.round(leftTrim * 100) }}%)</label>
-                        <input v-model.number="leftTrim" type="range" min="0" max="0.45" step="0.01" class="mt-1 w-full" />
+                        <label class="font-semibold text-[#5B6470]">Left ({{ Math.round(leftTrim * 100) }}%)</label>
+                        <input v-model.number="leftTrim" type="range" min="0" max="0.45" step="0.01" class="mt-1 w-full accent-[#0F6E56]" />
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-600">Right ({{ Math.round(rightTrim * 100) }}%)</label>
-                        <input v-model.number="rightTrim" type="range" min="0" max="0.45" step="0.01" class="mt-1 w-full" />
+                        <label class="font-semibold text-[#5B6470]">Right ({{ Math.round(rightTrim * 100) }}%)</label>
+                        <input v-model.number="rightTrim" type="range" min="0" max="0.45" step="0.01" class="mt-1 w-full accent-[#0F6E56]" />
                     </div>
                 </div>
 
-                <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 p-3 text-xs font-semibold text-slate-700">
-                    <input v-model="applyToAll" type="checkbox" class="rounded border-slate-300 text-indigo-600" />
+                <label class="flex cursor-pointer items-center gap-2 rounded-md border border-[#E5E7EB] p-3 text-xs font-semibold text-[#1A1D21]">
+                    <input v-model="applyToAll" type="checkbox" class="rounded border-[#D1D5DB] accent-[#0F6E56]" />
                     <span>Apply crop to all {{ totalPages || '' }} pages</span>
                 </label>
             </div>

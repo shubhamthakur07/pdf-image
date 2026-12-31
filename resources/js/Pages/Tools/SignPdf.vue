@@ -315,24 +315,26 @@ async function resetTool() {
 
             <div v-else class="space-y-4">
                 <!-- Canvas Top Toolbar -->
-                <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2.5">
                     <div class="flex items-center gap-2">
                         <button
                             type="button"
                             :disabled="currentPage <= 1"
                             @click="changePage(-1)"
-                            class="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
+                            class="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md border border-[#E5E7EB] text-[#1A1D21] hover:bg-[#F8F9FA] disabled:opacity-40"
+                            aria-label="Previous page"
                         >
                             <ChevronLeft class="h-4 w-4" />
                         </button>
-                        <span class="text-xs font-semibold text-slate-700">
+                        <span class="text-xs font-semibold text-[#1A1D21]">
                             Page {{ currentPage }} / {{ totalPages }}
                         </span>
                         <button
                             type="button"
                             :disabled="currentPage >= totalPages"
                             @click="changePage(1)"
-                            class="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
+                            class="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md border border-[#E5E7EB] text-[#1A1D21] hover:bg-[#F8F9FA] disabled:opacity-40"
+                            aria-label="Next page"
                         >
                             <ChevronRight class="h-4 w-4" />
                         </button>
@@ -342,17 +344,19 @@ async function resetTool() {
                         <button
                             type="button"
                             @click="adjustZoom(-0.2)"
-                            class="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+                            class="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md border border-[#E5E7EB] text-[#1A1D21] hover:bg-[#F8F9FA]"
                             title="Zoom Out"
+                            aria-label="Zoom Out"
                         >
                             <ZoomOut class="h-4 w-4" />
                         </button>
-                        <span class="w-12 text-center text-xs font-semibold text-slate-600">{{ Math.round(zoomScale * 100) }}%</span>
+                        <span class="w-12 text-center text-xs font-semibold text-[#5B6470]">{{ Math.round(zoomScale * 100) }}%</span>
                         <button
                             type="button"
                             @click="adjustZoom(0.2)"
-                            class="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+                            class="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md border border-[#E5E7EB] text-[#1A1D21] hover:bg-[#F8F9FA]"
                             title="Zoom In"
+                            aria-label="Zoom In"
                         >
                             <ZoomIn class="h-4 w-4" />
                         </button>
@@ -361,17 +365,17 @@ async function resetTool() {
                     <button
                         type="button"
                         @click="resetTool"
-                        class="text-xs font-semibold text-rose-600 hover:underline"
+                        class="min-h-[36px] text-xs font-semibold text-[#0F6E56] hover:underline"
                     >
                         Change File
                     </button>
                 </div>
 
                 <!-- Interactive Page Stage -->
-                <div class="flex justify-center overflow-auto rounded-2xl border border-slate-200 bg-slate-200/70 p-4 sm:p-6">
+                <div class="flex justify-center overflow-auto rounded-lg border border-[#E5E7EB] bg-[#F3F4F6] p-4 sm:p-6">
                     <div
                         ref="stageRef"
-                        class="relative inline-block select-none bg-white shadow-xl"
+                        class="relative inline-block select-none border border-[#D1D5DB] bg-white shadow-sm"
                         @click="selectedId = null"
                     >
                         <canvas ref="pageCanvasRef" class="block"></canvas>
@@ -385,8 +389,8 @@ async function resetTool() {
                             class="absolute touch-none cursor-move transition-shadow"
                             :class="
                                 selectedId === item.id
-                                    ? 'ring-2 ring-indigo-600 bg-indigo-50/15'
-                                    : 'hover:ring-1 hover:ring-indigo-400'
+                                    ? 'ring-2 ring-[#0F6E56] bg-[#0F6E56]/5'
+                                    : 'hover:ring-1 hover:ring-[#0F6E56]/60'
                             "
                             :style="{
                                 left: `${item.xRatio * 100}%`,
@@ -431,7 +435,7 @@ async function resetTool() {
                                 <button
                                     type="button"
                                     @pointerdown.stop="startInteraction($event, item, 'rotate')"
-                                    class="absolute -top-7 left-1/2 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full bg-indigo-600 text-white shadow cursor-grab"
+                                    class="absolute -top-7 left-1/2 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full bg-[#0F6E56] text-white shadow cursor-grab"
                                     title="Drag to Rotate"
                                 >
                                     <RotateCw class="h-3 w-3" />
@@ -448,7 +452,7 @@ async function resetTool() {
 
                                 <div
                                     @pointerdown.stop="startInteraction($event, item, 'resize')"
-                                    class="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white bg-indigo-600 shadow"
+                                    class="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white bg-[#0F6E56] shadow"
                                     title="Drag to Resize"
                                 ></div>
                             </template>
@@ -460,15 +464,15 @@ async function resetTool() {
 
         <template #sidebar>
             <div>
-                <h2 class="text-sm font-bold text-slate-900">Signature &amp; Field Palette</h2>
-                <p class="mt-0.5 text-xs text-slate-500">Click an element to place it on page {{ currentPage || 1 }}.</p>
+                <h2 class="font-sans text-sm font-bold text-[#1A1D21]">Signature &amp; Field Palette</h2>
+                <p class="mt-0.5 text-xs text-[#5B6470]">Click an element to place it on page {{ currentPage || 1 }}.</p>
 
                 <div class="mt-3 grid grid-cols-1 gap-2">
                     <button
                         type="button"
                         :disabled="!pdfBytes"
                         @click="savedSignatureUrl ? placeOverlay('signature', savedSignatureUrl) : openCreator('Signature')"
-                        class="flex items-center justify-between rounded-xl border border-rose-200 bg-rose-50/80 px-3.5 py-2.5 text-left text-xs font-bold text-rose-700 transition hover:bg-rose-100 disabled:opacity-40"
+                        class="flex min-h-[42px] items-center justify-between rounded-md border border-[#0F6E56] bg-[#0F6E56]/5 px-3.5 py-2 text-left text-xs font-semibold text-[#0F6E56] transition-colors hover:bg-[#0F6E56]/10 disabled:opacity-40"
                     >
                         <span class="inline-flex items-center gap-2">
                             <PenTool class="h-4 w-4" />
@@ -481,7 +485,7 @@ async function resetTool() {
                         v-if="savedSignatureUrl"
                         type="button"
                         @click="openCreator('Signature')"
-                        class="text-left text-[11px] font-semibold text-indigo-600 hover:underline px-1"
+                        class="px-1 text-left text-[11px] font-semibold text-[#0F6E56] hover:underline"
                     >
                         Redraw / change signature
                     </button>
@@ -490,10 +494,10 @@ async function resetTool() {
                         type="button"
                         :disabled="!pdfBytes"
                         @click="savedInitialsUrl ? placeOverlay('initials', savedInitialsUrl) : openCreator('Initials')"
-                        class="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-40"
+                        class="flex min-h-[42px] items-center justify-between rounded-md border border-[#E5E7EB] bg-[#F8F9FA] px-3.5 py-2 text-left text-xs font-semibold text-[#1A1D21] transition-colors hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40"
                     >
                         <span class="inline-flex items-center gap-2">
-                            <PenTool class="h-4 w-4 text-indigo-600" />
+                            <PenTool class="h-4 w-4 text-[#0F6E56]" />
                             {{ savedInitialsUrl ? 'Place Initials' : 'Create Initials' }}
                         </span>
                         <Plus class="h-4 w-4" />
@@ -504,27 +508,27 @@ async function resetTool() {
                             type="button"
                             :disabled="!pdfBytes"
                             @click="placeOverlay('date')"
-                            class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-2.5 text-[11px] font-semibold text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/40 disabled:opacity-40"
+                            class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2 py-2 text-[11px] font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40"
                         >
-                            <Calendar class="h-4 w-4 text-indigo-600" />
+                            <Calendar class="h-4 w-4 text-[#0F6E56]" />
                             Date
                         </button>
                         <button
                             type="button"
                             :disabled="!pdfBytes"
                             @click="placeOverlay('text')"
-                            class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-2.5 text-[11px] font-semibold text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/40 disabled:opacity-40"
+                            class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2 py-2 text-[11px] font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40"
                         >
-                            <Type class="h-4 w-4 text-indigo-600" />
+                            <Type class="h-4 w-4 text-[#0F6E56]" />
                             Text
                         </button>
                         <button
                             type="button"
                             :disabled="!pdfBytes"
                             @click="placeOverlay('checkmark')"
-                            class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-2.5 text-[11px] font-semibold text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/40 disabled:opacity-40"
+                            class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2 py-2 text-[11px] font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56] disabled:opacity-40"
                         >
-                            <Check class="h-4 w-4 text-emerald-600" />
+                            <Check class="h-4 w-4 text-[#0F6E56]" />
                             Check
                         </button>
                     </div>
@@ -532,46 +536,46 @@ async function resetTool() {
             </div>
 
             <!-- Selected Element Inspector -->
-            <div v-if="selectedOverlay" class="space-y-3 border-t border-slate-100 pt-4">
+            <div v-if="selectedOverlay" class="space-y-3 border-t border-[#E5E7EB] pt-4">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold tracking-wide text-slate-500 uppercase">Selected Field</span>
+                    <span class="text-xs font-semibold tracking-wide text-[#5B6470] uppercase">Selected Field</span>
                     <button
                         type="button"
                         @click="deleteOverlay(selectedOverlay.id)"
-                        class="text-xs font-semibold text-red-600 hover:underline"
+                        class="text-xs font-semibold text-red-700 hover:underline"
                     >
                         Remove
                     </button>
                 </div>
 
                 <div v-if="selectedOverlay.type === 'text' || selectedOverlay.type === 'date'" class="space-y-2">
-                    <label class="block text-xs font-medium text-slate-600">Text Content</label>
+                    <label class="block text-xs font-medium text-[#5B6470]">Text Content</label>
                     <input
                         v-model="selectedOverlay.text"
                         type="text"
-                        class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                        class="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none"
                     />
                     <div class="flex items-center gap-2">
-                        <label class="text-xs text-slate-600">Size</label>
+                        <label class="text-xs text-[#5B6470]">Size</label>
                         <input
                             v-model.number="selectedOverlay.fontSize"
                             type="range"
                             min="10"
                             max="32"
-                            class="flex-1"
+                            class="flex-1 accent-[#0F6E56]"
                         />
                         <span class="w-8 text-right text-xs font-semibold">{{ selectedOverlay.fontSize }}</span>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-600">Rotation ({{ selectedOverlay.rotation }}°)</label>
+                    <label class="block text-xs font-medium text-[#5B6470]">Rotation ({{ selectedOverlay.rotation }}°)</label>
                     <input
                         v-model.number="selectedOverlay.rotation"
                         type="range"
                         min="-180"
                         max="180"
-                        class="mt-1 w-full"
+                        class="mt-1 w-full accent-[#0F6E56]"
                     />
                 </div>
 
@@ -579,15 +583,15 @@ async function resetTool() {
                     v-if="totalPages > 1"
                     type="button"
                     @click="duplicateToAllPages(selectedOverlay)"
-                    class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    class="flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-xs font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56]"
                 >
                     <Copy class="h-3.5 w-3.5" />
                     Duplicate to All {{ totalPages }} Pages
                 </button>
             </div>
 
-            <div class="border-t border-slate-100 pt-3 text-xs text-slate-500">
-                Placed elements: <span class="font-bold text-slate-800">{{ overlays.length }}</span>
+            <div class="border-t border-[#E5E7EB] pt-3 text-xs text-[#5B6470]">
+                Placed elements: <span class="font-bold text-[#1A1D21]">{{ overlays.length }}</span>
             </div>
         </template>
     </ToolWorkspace>

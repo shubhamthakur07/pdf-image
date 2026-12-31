@@ -137,23 +137,23 @@ function resetTool() {
             />
 
             <div v-else class="space-y-5">
-                <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs">
-                    <span class="font-semibold text-slate-800">Click pages to toggle selection ({{ selectedPageNums.length }} selected)</span>
-                    <button type="button" @click="resetTool" class="font-semibold text-rose-600 hover:underline">Change File</button>
+                <div class="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs">
+                    <span class="font-semibold text-[#1A1D21]">Click pages to toggle selection ({{ selectedPageNums.length }} selected)</span>
+                    <button type="button" @click="resetTool" class="font-semibold text-[#0F6E56] hover:underline">Change File</button>
                 </div>
 
-                <PdfThumbnailGrid :pages="pages" selectable select-tone="indigo" @toggle-select="toggleSelect" />
+                <PdfThumbnailGrid :pages="pages" selectable select-tone="accent" @toggle-select="toggleSelect" />
 
                 <!-- Individual Quick Downloads if rendered -->
-                <div v-if="renderedImages.length > 0" class="rounded-2xl border border-slate-200 bg-white p-4">
-                    <p class="mb-3 text-xs font-bold text-slate-700 uppercase">Individual Page Downloads</p>
+                <div v-if="renderedImages.length > 0" class="rounded-lg border border-[#E5E7EB] bg-white p-4">
+                    <p class="mb-3 text-xs font-semibold text-[#5B6470] uppercase">Individual Page Downloads</p>
                     <div class="flex flex-wrap gap-2">
                         <button
                             v-for="img in renderedImages"
                             :key="img.pageNumber"
                             type="button"
                             @click="downloadSingle(img)"
-                            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700"
+                            class="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-1.5 text-xs font-semibold text-[#1A1D21] hover:border-[#0F6E56] hover:text-[#0F6E56]"
                         >
                             <Download class="h-3.5 w-3.5" />
                             {{ img.filename }}
@@ -166,21 +166,21 @@ function resetTool() {
         <template #sidebar>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Image Format</label>
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Image Format</label>
                     <div class="mt-2 grid grid-cols-2 gap-2">
                         <button
                             type="button"
                             @click="format = 'jpeg'"
-                            class="rounded-xl border py-2 text-xs font-bold"
-                            :class="format === 'jpeg' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'"
+                            class="min-h-[38px] rounded-md border py-2 text-xs font-semibold transition-colors"
+                            :class="format === 'jpeg' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470]'"
                         >
                             JPG
                         </button>
                         <button
                             type="button"
                             @click="format = 'png'"
-                            class="rounded-xl border py-2 text-xs font-bold"
-                            :class="format === 'png' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'"
+                            class="min-h-[38px] rounded-md border py-2 text-xs font-semibold transition-colors"
+                            :class="format === 'png' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470]'"
                         >
                             PNG
                         </button>
@@ -188,8 +188,8 @@ function resetTool() {
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Resolution Scale</label>
-                    <select v-model.number="scale" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Resolution Scale</label>
+                    <select v-model.number="scale" class="mt-1.5 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none">
                         <option :value="1">Standard (72 DPI · 1x)</option>
                         <option :value="2">High Quality (144 DPI · 2x)</option>
                         <option :value="3">Print Sharp (216 DPI · 3x)</option>
@@ -197,8 +197,8 @@ function resetTool() {
                 </div>
 
                 <div v-if="format === 'jpeg'">
-                    <label class="block text-xs font-bold text-slate-700">JPG Quality ({{ Math.round(quality * 100) }}%)</label>
-                    <input v-model.number="quality" type="range" min="0.5" max="1" step="0.02" class="mt-1 w-full" />
+                    <label class="block text-xs font-semibold text-[#1A1D21]">JPG Quality ({{ Math.round(quality * 100) }}%)</label>
+                    <input v-model.number="quality" type="range" min="0.5" max="1" step="0.02" class="mt-1 w-full accent-[#0F6E56]" />
                 </div>
             </div>
         </template>

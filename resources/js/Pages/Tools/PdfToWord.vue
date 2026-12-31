@@ -139,11 +139,11 @@ function resetTool() {
                     @remove-file="resetTool"
                 />
 
-                <div v-if="previewPages.length > 0" class="rounded-2xl border border-slate-200 bg-white p-4">
-                    <p class="mb-2 text-xs font-bold text-slate-500 uppercase">Extracted Text Preview ({{ previewPages.length }} pages)</p>
-                    <div class="max-h-72 space-y-3 overflow-auto rounded-xl bg-slate-50 p-3 text-xs text-slate-700">
+                <div v-if="previewPages.length > 0" class="rounded-lg border border-[#E5E7EB] bg-white p-4">
+                    <p class="mb-2 text-xs font-semibold text-[#5B6470] uppercase">Extracted Text Preview ({{ previewPages.length }} pages)</p>
+                    <div class="max-h-72 space-y-3 overflow-auto rounded-md border border-[#E5E7EB] bg-[#F8F9FA] p-3 text-xs text-[#2B3038]">
                         <div v-for="p in previewPages" :key="p.pageNumber">
-                            <p class="font-bold text-indigo-700">Page {{ p.pageNumber }}</p>
+                            <p class="font-bold text-[#0F6E56]">Page {{ p.pageNumber }}</p>
                             <p class="whitespace-pre-wrap">{{ p.text || '(No selectable text found on this page — try Image OCR)' }}</p>
                         </div>
                     </div>
@@ -154,38 +154,38 @@ function resetTool() {
         <template #sidebar>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Export Format</label>
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Export Format</label>
                     <div class="mt-2 grid grid-cols-2 gap-2">
                         <button
                             type="button"
                             @click="outputFormat = 'docx'"
-                            class="rounded-xl border py-2 text-xs font-bold"
-                            :class="outputFormat === 'docx' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'"
+                            class="min-h-[38px] rounded-md border py-2 text-xs font-semibold transition-colors"
+                            :class="outputFormat === 'docx' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470]'"
                         >
                             Word (.docx)
                         </button>
                         <button
                             type="button"
                             @click="outputFormat = 'txt'"
-                            class="rounded-xl border py-2 text-xs font-bold"
-                            :class="outputFormat === 'txt' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'"
+                            class="min-h-[38px] rounded-md border py-2 text-xs font-semibold transition-colors"
+                            :class="outputFormat === 'txt' ? 'border-[#0F6E56] bg-[#0F6E56]/5 text-[#0F6E56]' : 'border-[#E5E7EB] text-[#5B6470]'"
                         >
                             Plain (.txt)
                         </button>
                     </div>
                 </div>
 
-                <div class="space-y-2 border-t border-slate-100 pt-3">
-                    <label class="block text-xs font-bold text-slate-700">Conversion Engine</label>
-                    <label class="flex cursor-pointer items-start gap-2 rounded-xl border p-2.5 text-xs" :class="engineMode === 'browser' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200'">
-                        <input v-model="engineMode" type="radio" value="browser" class="mt-0.5 text-indigo-600" />
+                <div class="space-y-2 border-t border-[#E5E7EB] pt-3">
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Conversion Engine</label>
+                    <label class="flex cursor-pointer items-start gap-2 rounded-md border p-2.5 text-xs transition-colors" :class="engineMode === 'browser' ? 'border-[#0F6E56] bg-[#0F6E56]/5' : 'border-[#E5E7EB]'">
+                        <input v-model="engineMode" type="radio" value="browser" class="mt-0.5 accent-[#0F6E56]" />
                         <span>Browser Mode (Zero Upload)</span>
                     </label>
-                    <label class="flex cursor-pointer items-start gap-2 rounded-xl border p-2.5 text-xs" :class="engineMode === 'server' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200'">
-                        <input v-model="engineMode" type="radio" value="server" class="mt-0.5 text-indigo-600" />
+                    <label class="flex cursor-pointer items-start gap-2 rounded-md border p-2.5 text-xs transition-colors" :class="engineMode === 'server' ? 'border-[#0F6E56] bg-[#0F6E56]/5' : 'border-[#E5E7EB]'">
+                        <input v-model="engineMode" type="radio" value="server" class="mt-0.5 accent-[#0F6E56]" />
                         <span>
                             Server Adapter
-                            <span class="block text-[11px]" :class="libreOfficeReady ? 'text-emerald-600' : 'text-amber-600'">
+                            <span class="block text-[11px]" :class="libreOfficeReady ? 'text-[#0F6E56]' : 'text-[#5B6470]'">
                                 {{ libreOfficeReady ? 'LibreOffice available' : 'LibreOffice not installed' }}
                             </span>
                         </span>

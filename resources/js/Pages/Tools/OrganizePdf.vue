@@ -110,9 +110,9 @@ function resetTool() {
                 @files-selected="onFilesSelected"
             />
             <div v-else class="space-y-4">
-                <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs">
-                    <span class="font-semibold text-slate-800">Drag &amp; drop cards to reorder</span>
-                    <button type="button" @click="resetTool" class="font-semibold text-rose-600 hover:underline">Change File</button>
+                <div class="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs">
+                    <span class="font-semibold text-[#1A1D21]">Drag &amp; drop cards to reorder</span>
+                    <button type="button" @click="resetTool" class="font-semibold text-[#0F6E56] hover:underline">Change File</button>
                 </div>
                 <PdfThumbnailGrid
                     :pages="pages"
@@ -128,14 +128,14 @@ function resetTool() {
 
         <template #sidebar>
             <div>
-                <h2 class="text-sm font-bold text-slate-900">Page Organizer</h2>
-                <p class="mt-1 text-xs leading-relaxed text-slate-500">
+                <h2 class="font-sans text-sm font-bold text-[#1A1D21]">Page Organizer</h2>
+                <p class="mt-1 text-xs leading-relaxed text-[#5B6470]">
                     Drag any thumbnail card to rearrange pages. Use the rotate or trash buttons on each card to adjust individual pages.
                 </p>
             </div>
-            <div class="border-t border-slate-100 pt-3 text-xs text-slate-600 flex justify-between">
+            <div class="flex justify-between border-t border-[#E5E7EB] pt-3 text-xs text-[#5B6470]">
                 <span>Pages in output:</span>
-                <span class="font-bold text-slate-900">{{ pages.length }}</span>
+                <span class="font-bold text-[#1A1D21]">{{ pages.length }}</span>
             </div>
         </template>
     </ToolWorkspace>

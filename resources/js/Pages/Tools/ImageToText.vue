@@ -126,22 +126,22 @@ function resetTool() {
                 />
 
                 <div v-if="previewUrl || extractedText" class="grid gap-5 lg:grid-cols-2">
-                    <div v-if="previewUrl" class="rounded-2xl border border-slate-200 bg-white p-4">
-                        <p class="mb-2 text-xs font-bold text-slate-500 uppercase">Source Image</p>
-                        <img :src="previewUrl" alt="OCR source" class="max-h-80 w-full rounded-xl object-contain bg-slate-50" />
+                    <div v-if="previewUrl" class="rounded-lg border border-[#E5E7EB] bg-white p-4">
+                        <p class="mb-2 text-xs font-semibold text-[#5B6470] uppercase">Source Image</p>
+                        <img :src="previewUrl" alt="OCR source" class="max-h-80 w-full rounded-md bg-[#F8F9FA] object-contain" />
                     </div>
 
-                    <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-4">
+                    <div class="flex flex-col rounded-lg border border-[#E5E7EB] bg-white p-4">
                         <div class="mb-2 flex items-center justify-between">
-                            <p class="text-xs font-bold text-slate-500 uppercase">Extracted Text ({{ wordCount }} words)</p>
+                            <p class="text-xs font-semibold text-[#5B6470] uppercase">Extracted Text ({{ wordCount }} words)</p>
                             <div class="flex items-center gap-2">
                                 <button
                                     type="button"
                                     :disabled="!extractedText"
                                     @click="copyText"
-                                    class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                                    class="inline-flex min-h-[34px] items-center gap-1 rounded-md border border-[#E5E7EB] px-2.5 py-1 text-xs font-semibold text-[#1A1D21] hover:bg-[#F8F9FA] disabled:opacity-40"
                                 >
-                                    <Check v-if="copied" class="h-3.5 w-3.5 text-emerald-600" />
+                                    <Check v-if="copied" class="h-3.5 w-3.5 text-[#0F6E56]" />
                                     <Copy v-else class="h-3.5 w-3.5" />
                                     {{ copied ? 'Copied' : 'Copy Text' }}
                                 </button>
@@ -149,7 +149,7 @@ function resetTool() {
                                     type="button"
                                     :disabled="!extractedText"
                                     @click="downloadTxt"
-                                    class="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-40"
+                                    class="inline-flex min-h-[34px] items-center gap-1 rounded-md bg-[#0F6E56] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#0B5542] disabled:opacity-40"
                                 >
                                     <Download class="h-3.5 w-3.5" />
                                     Download .txt
@@ -161,7 +161,7 @@ function resetTool() {
                             v-model="extractedText"
                             rows="12"
                             placeholder="Click 'Extract Text (OCR)' on the right to recognize text from your image..."
-                            class="w-full flex-1 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                            class="w-full flex-1 rounded-md border border-[#D1D5DB] bg-[#F8F9FA] p-3 text-sm text-[#1A1D21] focus:border-[#0F6E56] focus:bg-white focus:outline-none"
                         ></textarea>
                     </div>
                 </div>
@@ -171,16 +171,16 @@ function resetTool() {
         <template #sidebar>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700">Document Language</label>
-                    <select v-model="language" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    <label class="block text-xs font-semibold text-[#1A1D21]">Document Language</label>
+                    <select v-model="language" class="mt-1.5 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs text-[#1A1D21] focus:border-[#0F6E56] focus:outline-none">
                         <option v-for="lang in languages" :key="lang.code" :value="lang.code">
                             {{ lang.name }}
                         </option>
                     </select>
                 </div>
 
-                <div class="rounded-xl bg-purple-50 p-3 text-xs leading-relaxed text-purple-800">
-                    <p class="font-bold">Zero Server Upload</p>
+                <div class="rounded-md border border-[#E5E7EB] bg-[#F8F9FA] p-3 text-xs leading-relaxed text-[#5B6470]">
+                    <p class="font-semibold text-[#1A1D21]">Zero Server Upload</p>
                     <p class="mt-0.5">OCR executes locally inside a WebAssembly worker in your browser.</p>
                 </div>
             </div>
